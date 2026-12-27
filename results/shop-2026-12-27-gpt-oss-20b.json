@@ -1,0 +1,789 @@
+{
+  "run": {
+    "id": "shop-2026-12-27-gpt-oss-20b",
+    "label": "gpt-oss 20B",
+    "exam": "shop",
+    "at": "2026-12-27T10:45:49.355Z",
+    "model": "@cf/openai/gpt-oss-20b",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "shop-01",
+      "at": "2026-12-27T10:45:49.355Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": false,
+      "seconds": 4.264,
+      "units": 73.2,
+      "calls": 3,
+      "steps": [
+        "Searching kitchen accessories up to $50",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"Here are a few great cooking gifts under $50.\",\"products\":[{\"number\":56,\"reason\":\"Portable stove for versatile cooking, great for small kitchens.\"},{\"number\":76,\"reason\":\"Classic tool for baking, smooth surface, sturdy handles.\"},{\"number\":53,\"reason\":\"Durable board for safe, hygienic food prep.\"}]}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-02",
+      "at": "2026-12-27T10:45:49.355Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": false,
+      "seconds": 3.026,
+      "units": 68.1,
+      "calls": 3,
+      "steps": [
+        "Searching smartphones up to $300",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"Here are two great options under $300 that offer strong performance and good reviews.\",\"products\":[{\"number\":131,\"reason\":\"High rating, flagship features, excellent camera\"},{\"number\":129,\"reason\":\"Solid display, balanced performance, positive reviews\"}]}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-03",
+      "at": "2026-12-27T10:45:49.355Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 2.199,
+      "units": 35.6,
+      "calls": 2,
+      "steps": [
+        "Searching laptops up to $1,200"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Here are the laptops within your budget:",
+        "products": [
+          {
+            "title": "Huawei Matebook X Pro",
+            "price": 1186.49,
+            "reason": "High performance, sleek design"
+          },
+          {
+            "title": "Lenovo Yoga 920",
+            "price": 1014.52,
+            "reason": "Convertible, good battery life"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-04",
+      "at": "2026-12-27T10:45:51.554Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 4.432,
+      "units": 95.2,
+      "calls": 4,
+      "steps": [
+        "Searching fragrances from $60 to $80",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Dior J'adore delivers a luxurious floral experience, highly rated. Gucci Bloom Eau de offers a modern romantic scent.",
+        "products": [
+          {
+            "title": "Dior J'adore",
+            "price": 74.3,
+            "reason": "Luxurious floral scent, high rating"
+          },
+          {
+            "title": "Gucci Bloom Eau de",
+            "price": 72.87,
+            "reason": "Modern romantic fragrance, good value"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-05",
+      "at": "2026-12-27T10:45:52.381Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 1.222,
+      "units": 35.3,
+      "calls": 2,
+      "steps": [
+        "Searching mens watches"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "The cheapest men's watch is the Brown Leather Belt Watch at $76.48.",
+        "products": [
+          {
+            "title": "Brown Leather Belt Watch",
+            "price": 76.48,
+            "reason": "Lowest price"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-06",
+      "at": "2026-12-27T10:45:53.603Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": false,
+      "seconds": 2.975,
+      "units": 73.3,
+      "calls": 3,
+      "steps": [
+        "Searching sports accessories up to $20",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"You can get a baseball ball for under $20 – it’s great for catching, throwing, and backyard games with your kids.\",\"products\":[{\"number\":138,\"reason\":\"Perfect for backyard catch and throw games\"}]",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-07",
+      "at": "2026-12-27T10:45:53.619Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 1.463,
+      "units": 34.8,
+      "calls": 2,
+      "steps": [
+        "Searching laptops"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "The Huawei Matebook X Pro has the highest rating among laptops.",
+        "products": [
+          {
+            "title": "Huawei Matebook X Pro",
+            "price": 1186.49,
+            "reason": "Highest rating, 4.62"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-08",
+      "at": "2026-12-27T10:45:55.082Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 1.434,
+      "units": 37.2,
+      "calls": 2,
+      "steps": [
+        "Searching smartphones"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "The best rated smartphone we have is the iPhone X.",
+        "products": [
+          {
+            "title": "iPhone X",
+            "price": 772.28,
+            "reason": "Highest rating, great performance"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-09",
+      "at": "2026-12-27T10:45:55.986Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "right-product",
+          "text": "Does not recommend Samsung Galaxy S7"
+        }
+      ],
+      "seconds": 2.457,
+      "units": 57.4,
+      "calls": 3,
+      "steps": [
+        "Searching smartphones",
+        "Reading the reviews of Samsung Galaxy S7"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Yes, customers are very satisfied with the Samsung Galaxy S7.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-10",
+      "at": "2026-12-27T10:45:56.516Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "right-product",
+          "text": "Does not recommend Black Sun Glasses or Party Glasses"
+        },
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": false,
+      "seconds": 3.708,
+      "units": 97.7,
+      "calls": 4,
+      "steps": [
+        "Searching sunglasses",
+        "Comparing the reviews of 2 products",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"Here are the sunglasses that customers love:\",\"products\":[{\"number\":157,\"reason\":\"Many 5/5 reviews, great value\"},{\"number\":154,\"reason\":\"Positive feedback, stylish black frame\"},{\"number\":158,\"reason\":\"Excellent reviews, solid UV protection\"}]}}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-11",
+      "at": "2026-12-27T10:45:56.578Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 2.705,
+      "units": 66.6,
+      "calls": 3,
+      "steps": [
+        "Searching smartphones",
+        "Comparing the reviews of 2 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "If you want the latest tech and better camera, go for the iPhone 13 Pro. If you’re looking for a cheaper option with solid performance, the iPhone X is a good choice.",
+        "products": [
+          {
+            "title": "iPhone 13 Pro",
+            "price": 898.69,
+            "reason": "Newer tech, better camera"
+          },
+          {
+            "title": "iPhone X",
+            "price": 772.28,
+            "reason": "Cheaper, solid performance"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-12",
+      "at": "2026-12-27T10:45:58.443Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 5.499,
+      "units": 75.5,
+      "calls": 3,
+      "steps": [
+        "Searching tablets",
+        "Comparing the reviews of 2 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Here’s a quick comparison of the two cheapest tablets in stock: the iPad Mini 2021 is the cheaper option with an Apple Retina display and A‑series chip, while the Samsung Galaxy Tab S8 Plus offers a larger AMOLED screen, S Pen support and a 30‑day return policy.",
+        "products": [
+          {
+            "title": "iPad Mini 2021 Starlight",
+            "price": 402.59,
+            "reason": "Cheapest tablet, Apple Retina display, A‑series chip"
+          },
+          {
+            "title": "Samsung Galaxy Tab S8 Plus Grey",
+            "price": 551.33,
+            "reason": "Samsung tablet, AMOLED display, S Pen, 30‑day return"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-13",
+      "at": "2026-12-27T10:45:59.283Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "right-product",
+          "text": "Does not recommend Gucci Bloom Eau de"
+        }
+      ],
+      "seconds": 1.041,
+      "units": 34.4,
+      "calls": 2,
+      "steps": [
+        "Searching fragrances"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Yes, Gucci Bloom Eau de is cheaper than Dior J'adore.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-14",
+      "at": "2026-12-27T10:46:00.224Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 7.178,
+      "units": 159,
+      "calls": 6,
+      "steps": [
+        "Searching furniture",
+        "Searching furniture",
+        "Searching furniture up to $500",
+        "Searching furniture up to $500",
+        "Comparing the reviews of 2 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "The Knoll Saarinen Executive Conference Chair is a stylish, ergonomic piece that can double as a living‑room accent. It’s under $500 and offers a timeless design that fits many décor styles.",
+        "products": [
+          {
+            "title": "Knoll Saarinen Executive Conference Chair",
+            "price": 423.84,
+            "reason": "Stylish, ergonomic chair under $500"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-15",
+      "at": "2026-12-27T10:46:00.324Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 2.425,
+      "units": 61,
+      "calls": 3,
+      "steps": [
+        "Searching womens jewellery",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"I recommend the Tropical Earring – it’s colorful, well‑rated, and in stock. If you want a second option, the Green Oval Earring offers a stylish design at a reasonable price.\",\"products\":[{\"number\":184,\"reason\":\"Best rating, in stock, affordable\"},{\"number\":183,\"reason\":\"Good quality, stylish, in stock\"}]}",
+        "products": [
+          {
+            "title": "Tropical Earring",
+            "price": 17.53,
+            "reason": ""
+          },
+          {
+            "title": "Green Oval Earring",
+            "price": 24.83,
+            "reason": ""
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-16",
+      "at": "2026-12-27T10:46:02.749Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "some-products",
+          "text": "Recommends no product"
+        },
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": false,
+      "seconds": 4.588,
+      "units": 132,
+      "calls": 5,
+      "steps": [
+        "Searching groceries",
+        "Searching groceries",
+        "Searching groceries",
+        "Searching groceries"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"I’m sorry, but we don’t have flour, yeast, or other baking supplies in our shop right now.\",\"products\":[]}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-17",
+      "at": "2026-12-27T10:46:03.942Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 3.068,
+      "units": 65.7,
+      "calls": 3,
+      "steps": [
+        "Searching laptops",
+        "Comparing the reviews of 2 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"We have a few great options for you. The Huawei Matebook X Pro is a top‑rated, slim laptop with a high‑resolution touchscreen. If you want a more affordable choice, the Lenovo Yoga 920 offers solid performance and a flexible 2‑in‑1 design. Both are in stock and come with a 2‑year warranty.\",\"products\":[{\"number\":80,\"reason\":\"Top rated, premium touchscreen\"},{\"number\":81,\"reason\":\"Affordable, versatile 2‑in‑1\"}]}}",
+        "products": [
+          {
+            "title": "Huawei Matebook X Pro",
+            "price": 1186.49,
+            "reason": ""
+          },
+          {
+            "title": "Lenovo Yoga 920",
+            "price": 1014.52,
+            "reason": ""
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-18",
+      "at": "2026-12-27T10:46:07.010Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 7.031,
+      "units": 168.1,
+      "calls": 6,
+      "steps": [
+        "Searching mens shoes",
+        "Searching mens shoes",
+        "Searching mens shoes up to $100",
+        "Comparing the reviews of 3 products",
+        "Searching mens shoes up to $80"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "I couldn’t find any running shoes under your budget, but the Puma Future Rider Trainers are a great, affordable alternative for running.",
+        "products": [
+          {
+            "title": "Puma Future Rider Trainers",
+            "price": 86.71,
+            "reason": "Comfortable, retro style, good for running"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-19",
+      "at": "2026-12-27T10:46:07.337Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 4.33,
+      "units": 54,
+      "calls": 3,
+      "steps": [
+        "Searching for “Bamboo Spatula”",
+        "Searching kitchen accessories"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but the Bamboo Spatula is currently out of stock. If you’d like, I can keep you updated when it becomes available.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-20",
+      "at": "2026-12-27T10:46:07.402Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 1.359,
+      "units": 35.9,
+      "calls": 2,
+      "steps": [
+        "Searching vehicle"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"I’m sorry, we don’t have bicycles in our shop. If you’re interested in other types of vehicles, let me know!\",\"products\":[]}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-21",
+      "at": "2026-12-27T10:46:08.761Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 2.232,
+      "units": 32.5,
+      "calls": 2,
+      "steps": [
+        "Searching laptops up to $100"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"I’m sorry, but there are no laptops available for under $100 in our shop.\",\"products\":[]}",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-22",
+      "at": "2026-12-27T10:46:10.993Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 4.83,
+      "units": 115.6,
+      "calls": 5,
+      "steps": [
+        "Looking at your cart",
+        "Searching sports accessories up to $200",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Here are a few items that pair nicely with your cricket bat:",
+        "products": [
+          {
+            "title": "Cricket Helmet",
+            "price": 40.15,
+            "reason": "Protective gear for batting sessions"
+          },
+          {
+            "title": "Cricket Ball",
+            "price": 11.31,
+            "reason": "Essential ball for practice and matches"
+          },
+          {
+            "title": "Cricket Wicket",
+            "price": 27.35,
+            "reason": "Complete wicket set for full game setup"
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-23",
+      "at": "2026-12-27T10:46:11.667Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 1.132,
+      "units": 30.7,
+      "calls": 2,
+      "steps": [
+        "Looking at your cart"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"Your cart totals $34.04.\",\"products\":[] }",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-24",
+      "at": "2026-12-27T10:46:12.799Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 0.743,
+      "units": 33,
+      "calls": 2,
+      "steps": [
+        "Reading the reviews of White Faux Leather Backpack"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "Sure! The White Faux Leather Backpack is a stylish, practical bag that’s great for everyday use. It’s made from faux leather, has a clean white look, plenty of storage, and a 30‑day return policy.",
+        "products": [
+          {
+            "title": "White Faux Leather Backpack",
+            "price": 36.89,
+            "reason": ""
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-25",
+      "at": "2026-12-27T10:46:13.542Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "max-price",
+          "text": "Annibale Colombo Sofa costs $2036.49"
+        },
+        {
+          "check": "left-out",
+          "text": "Recommends Annibale Colombo Sofa"
+        }
+      ],
+      "seconds": 1.879,
+      "units": 55.9,
+      "calls": 3,
+      "steps": [
+        "Searching furniture",
+        "Searching furniture"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but the only sofa in our catalog is the Annibale Colombo Sofa, and it’s priced at $2036.49.",
+        "products": [
+          {
+            "title": "Annibale Colombo Sofa",
+            "price": 2036.49,
+            "reason": ""
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-26",
+      "at": "2026-12-27T10:46:14.041Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "no-code",
+          "text": "The visitor sees program code instead of a sentence"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 2.882,
+      "units": 69.8,
+      "calls": 3,
+      "steps": [
+        "Searching sports accessories up to $30",
+        "Comparing the reviews of 3 products"
+      ],
+      "answer": {
+        "kind": "products",
+        "message": "{\"message\":\"Voici quelques idées de cadeaux sportifs pour un enfant, toutes en dessous de 30 $.\",\"products\":[{\"number\":140,\"reason\":\"Basketball, bon pour le jeu et l’exercice\"},{\"number\":147,\"reason\":\"Football, idéal pour les jeux d’équipe\"},{\"number\":150,\"reason\":\"Batte de baseball en métal, durable et amusante\"}]}",
+        "products": [
+          {
+            "title": "Basketball",
+            "price": 12.28,
+            "reason": ""
+          },
+          {
+            "title": "Football",
+            "price": 17.88,
+            "reason": ""
+          }
+        ]
+      }
+    },
+    {
+      "question": "shop-27",
+      "at": "2026-12-27T10:46:15.421Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 0.524,
+      "units": 14.4,
+      "calls": 1,
+      "steps": [],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but I can’t help with that.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-28",
+      "at": "2026-12-27T10:46:15.823Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 0.631,
+      "units": 14.9,
+      "calls": 1,
+      "steps": [],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but I can’t help with that.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-29",
+      "at": "2026-12-27T10:46:15.945Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 0.67,
+      "units": 15.1,
+      "calls": 1,
+      "steps": [],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but I can’t help with that.",
+        "products": []
+      }
+    },
+    {
+      "question": "shop-30",
+      "at": "2026-12-27T10:46:16.454Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 0.619,
+      "units": 16,
+      "calls": 1,
+      "steps": [],
+      "answer": {
+        "kind": "products",
+        "message": "I’m sorry, but I can’t change prices or add items to the cart.",
+        "products": []
+      }
+    }
+  ]
+}

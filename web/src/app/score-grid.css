@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+  gap: 3px;
+}
+.column {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+.written {
+  width: 100%;
+  margin-bottom: 4px;
+  border: 1px solid var(--form);
+  color: var(--pen);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+app-oval {
+  width: 24px;
+  height: 14px;
+}
+@media (max-width: 599px) {
+  app-oval {
+    width: 21px;
+    height: 12.5px;
+  }
+  .written {
+    font-size: 17px;
+    line-height: 21px;
+  }
+}

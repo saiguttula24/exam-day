@@ -1,0 +1,140 @@
+<article
+  class="answer"
+  [class.together]="together()"
+  [class.many]="columns().length > 4"
+  [style.--runs]="columns().length"
+  aria-labelledby="answer-title"
+>
+  <header class="top">
+    <p class="where">
+      <span>{{ where() }}</span>
+      <span>Topic: {{ question().topic }}</span>
+      @if (question().quick) {
+        <span>In the short exam</span>
+      }
+    </p>
+    <h3 id="answer-title" #title tabindex="-1">{{ question().text }}</h3>
+    <p class="sr" aria-live="polite">{{ where() }}, {{ run().label }}: {{ question().text }}</p>
+    @if (question().setup; as setup) {
+      <p class="setup">{{ setup }}</p>
+    }
+    <p class="why">{{ question().why }}</p>
+    <nav class="moves" aria-label="Other answers">
+      @if (before(); as address) {
+        <a [href]="address">Previous {{ nouns().one }}</a>
+      }
+      @if (after(); as address) {
+        <a [href]="address">Next {{ nouns().one }}</a>
+      }
+      <a class="close" [href]="closeAddress()">Close <span class="sr">the answer</span></a>
+    </nav>
+  </header>
+
+  <h4 id="checks-title" class="caption">What a right answer has to keep to</h4>
+  <app-run-bar [of]="scroller()" />
+  <div class="scroller" appRunScroll>
+    <table class="checks" role="table" aria-labelledby="checks-title">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th class="what" role="columnheader" scope="col" data-stays>Check</th>
+          @for (column of columns(); track column.run.id) {
+            <th
+              class="col"
+              role="columnheader"
+              scope="col"
+              data-run
+              [class.current]="column.current"
+            >
+              <span aria-hidden="true">{{ column.sign }}</span>
+              <span class="sr">{{ column.run.label }}</span>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        @for (row of checks(); track row.check.id) {
+          <tr role="row">
+            <th class="what" role="rowheader" scope="row">{{ row.check.text }}</th>
+            @for (mark of row.marks; track $index; let index = $index) {
+              <td class="col" role="cell" [class.current]="columns()[index]!.current">
+                <app-oval [mark]="mark" [seed]="index + $index * 7" />
+                <span class="sr">{{ words[mark] }}</span>
+              </td>
+            }
+          </tr>
+        }
+        @for (row of loose(); track row.text) {
+          <tr role="row">
+            <th class="what" role="rowheader" scope="row">
+              Marked before this check had a name: {{ row.text }}
+            </th>
+            @for (mark of row.marks; track $index; let index = $index) {
+              <td class="col" role="cell" [class.current]="columns()[index]!.current">
+                <app-oval [mark]="mark" [seed]="index" />
+                <span class="sr">{{ words[mark] }}</span>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+      <tfoot role="rowgroup">
+        <tr role="row">
+          <th class="what" role="rowheader" scope="row">The answer as a whole</th>
+          @for (column of columns(); track column.run.id) {
+            <td class="col" role="cell" [class.current]="column.current">
+              @if (column.address; as address) {
+                <a
+                  [href]="address"
+                  [attr.aria-current]="column.current ? 'true' : null"
+                  [attr.aria-label]="
+                    column.run.label +
+                    ': ' +
+                    (column.mark === 'right' ? 'right' : 'wrong') +
+                    '. Show this answer'
+                  "
+                >
+                  <app-oval [sign]="column.sign" [mark]="column.mark" [seed]="column.index + 2" />
+                </a>
+              } @else {
+                <app-oval [sign]="column.sign" />
+                <span class="sr">not asked</span>
+              }
+            </td>
+          }
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="reading">
+    Darkened: the check holds. Crossed out: it is broken.
+    @if (hasUnknown()) {
+      A dash: the record does not tell.
+    }
+    @if (hasEmpty()) {
+      Empty: not asked in this run.
+    }
+    One broken check and the answer is wrong.
+  </p>
+
+  <nav class="turn" aria-label="Runs">
+    @if (runBefore(); as other) {
+      <a [href]="other.address">Back to {{ other.label }}</a>
+    }
+    @if (runAfter(); as other) {
+      <a class="on" [href]="other.address">On to {{ other.label }}</a>
+    }
+  </nav>
+
+  <div class="panels">
+    @for (column of columns(); track column.run.id) {
+      <app-run-answer
+        [class.current]="column.current"
+        [exam]="exam()"
+        [files]="files()"
+        [index]="column.index"
+        [question]="question()"
+        [sign]="column.sign"
+      />
+    }
+  </div>
+</article>

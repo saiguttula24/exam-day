@@ -1,0 +1,23 @@
+{
+  "name": "exam-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lets AI agents sit the same exam after every change, marks every answer and shows the results.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <27"
+  },
+  "scripts": {
+    "exam": "tsx runner/cli.ts",
+    "numbers": "tsx numbers/build.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "chdb": "^3.6.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  }
+}

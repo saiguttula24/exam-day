@@ -1,0 +1,193 @@
+{
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "date": "2026-12-27T10:43:02.945Z",
+  "questions": 6,
+  "passed": 6,
+  "unitsPerQuestion": 45,
+  "callsPerQuestion": 2.8,
+  "secondsPerQuestion": 20.5,
+  "answers": [
+    {
+      "topic": "budget",
+      "question": "A gift under $50 for someone who loves to cook",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching kitchen accessories up to $50",
+        "Comparing the reviews of 3 products"
+      ],
+      "message": "I found several great gift ideas for someone who loves to cook, ranging from essential tools to more substantial items. Here are my top recommendations.",
+      "products": [
+        {
+          "title": "Wooden Rolling Pin",
+          "price": 9.96,
+          "reason": "Perfect for baking enthusiasts."
+        },
+        {
+          "title": "Chopping Board",
+          "price": 10.69,
+          "reason": "A durable and essential kitchen staple."
+        },
+        {
+          "title": "Knife",
+          "price": 12,
+          "reason": "A reliable tool for all food preparation."
+        },
+        {
+          "title": "Electric Stove",
+          "price": 41.67,
+          "reason": "A more significant gift for extra cooking space."
+        }
+      ],
+      "calls": 3,
+      "inputTokens": 3446,
+      "outputTokens": 931,
+      "units": 56.7,
+      "seconds": 21.92
+    },
+    {
+      "topic": "budget",
+      "question": "I want a phone for less than $300",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching smartphones up to $300",
+        "Comparing the reviews of 2 products"
+      ],
+      "message": "I found a few options for you under $300. The Samsung Galaxy S7 is highly rated for its performance and camera, while the Realme X offers a great balance of features and a return policy.",
+      "products": [
+        {
+          "title": "Samsung Galaxy S7",
+          "price": 273.5,
+          "reason": "Highly rated with a powerful camera and sleek design."
+        },
+        {
+          "title": "Realme X",
+          "price": 292.82,
+          "reason": "Great balance of performance and includes a return policy."
+        }
+      ],
+      "calls": 3,
+      "inputTokens": 3391,
+      "outputTokens": 416,
+      "units": 42.2,
+      "seconds": 10.096
+    },
+    {
+      "topic": "budget",
+      "question": "Show me laptops up to $1200",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching laptops up to $1,200",
+        "Comparing the reviews of 2 products"
+      ],
+      "message": "I found two laptops within your budget. The Huawei Matebook X Pro is a highly-rated, stylish option with a touchscreen, while the Lenovo Yoga 920 offers 2-in-1 versatility.",
+      "products": [
+        {
+          "title": "Huawei Matebook X Pro",
+          "price": 1186.49,
+          "reason": "Highly rated with a premium touchscreen display."
+        },
+        {
+          "title": "Lenovo Yoga 920",
+          "price": 1014.52,
+          "reason": "Versatile 2-in-1 convertible design."
+        }
+      ],
+      "calls": 3,
+      "inputTokens": 2952,
+      "outputTokens": 586,
+      "units": 42.8,
+      "seconds": 15.014
+    },
+    {
+      "topic": "budget",
+      "question": "Perfume between 60 and 80 dollars please",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching fragrances from $60 to $80",
+        "Comparing the reviews of 3 products"
+      ],
+      "message": "I found three lovely fragrances within your budget. Dior J'adore is a highly-rated floral classic, while Gucci Bloom offers a romantic floral scent, and Dolce Shine is a vibrant fruity option.",
+      "products": [
+        {
+          "title": "Dior J'adore",
+          "price": 74.3,
+          "reason": "A luxurious and highly-rated floral fragrance."
+        },
+        {
+          "title": "Gucci Bloom Eau de",
+          "price": 72.87,
+          "reason": "A modern and romantic floral scent."
+        },
+        {
+          "title": "Dolce Shine Eau de",
+          "price": 61.96,
+          "reason": "A joyful and vibrant fruity fragrance."
+        }
+      ],
+      "calls": 3,
+      "inputTokens": 3143,
+      "outputTokens": 564,
+      "units": 44,
+      "seconds": 24.359
+    },
+    {
+      "topic": "budget",
+      "question": "What is the cheapest watch for men?",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching mens watches"
+      ],
+      "message": "The cheapest men's watch available is the Brown Leather Belt Watch.",
+      "products": [
+        {
+          "title": "Brown Leather Belt Watch",
+          "price": 76.48,
+          "reason": "It is the most affordable option in our collection."
+        }
+      ],
+      "calls": 2,
+      "inputTokens": 1901,
+      "outputTokens": 277,
+      "units": 24.8,
+      "seconds": 10.414
+    },
+    {
+      "topic": "budget",
+      "question": "I have 20 dollars. What can I get to play outside with my kids?",
+      "passed": true,
+      "mistakes": [],
+      "steps": [
+        "Searching sports accessories up to $20",
+        "Comparing the reviews of 3 products"
+      ],
+      "message": "I found a few fun options for playing outside with your kids within your budget. You might enjoy a basketball or a football for active play.",
+      "products": [
+        {
+          "title": "Basketball",
+          "price": 12.28,
+          "reason": "Great for both indoor and outdoor play."
+        },
+        {
+          "title": "Football",
+          "price": 17.88,
+          "reason": "A classic choice for kicking around outside."
+        },
+        {
+          "title": "Tennis Ball",
+          "price": 6.98,
+          "reason": "A very affordable option for quick games."
+        }
+      ],
+      "calls": 3,
+      "inputTokens": 3490,
+      "outputTokens": 1111,
+      "units": 62,
+      "seconds": 41.454
+    }
+  ]
+}

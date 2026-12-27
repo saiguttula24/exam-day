@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-height: 120px;
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.base {
+  stroke: var(--form);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--form);
+  font-size: 13px;
+  font-stretch: var(--narrow);
+  text-anchor: middle;
+}
+
+.name {
+  fill: var(--form);
+  font-size: 15px;
+  font-stretch: var(--narrow);
+  font-weight: 700;
+}
+
+.median {
+  fill: var(--mark);
+}
+
+.median-text {
+  fill: var(--mark);
+  font-size: 13px;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.print {
+  fill: var(--paper);
+  stroke: var(--form);
+  stroke-width: 1.1;
+}
+
+.fill {
+  fill: var(--pen);
+}
+
+.cross {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+a {
+  cursor: pointer;
+}
+
+a:focus {
+  outline: none;
+}
+
+a:focus-visible .hit {
+  stroke: var(--mark);
+  stroke-width: 2;
+}
+
+a:hover .print {
+  stroke-width: 2;
+}
+
+.name.light {
+  font-weight: 500;
+}

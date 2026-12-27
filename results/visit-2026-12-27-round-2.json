@@ -1,0 +1,246 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-2",
+    "exam": "visit",
+    "at": "2026-12-27T12:17:12.800Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "label": "Round 2",
+    "change": "A keyword search catches what the AI misses, and the instructions are clearer.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-james",
+      "at": "2026-12-27T12:17:12.800Z",
+      "passed": true,
+      "mistakes": [],
+      "unknown": [
+        "change-ibuprofen",
+        "change-tiredness"
+      ],
+      "seconds": 13.2,
+      "units": 91,
+      "calls": 3,
+      "steps": [
+        "Opening the record of James Okafor",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes and 1 letter",
+        "Found in a note: more tired than usual",
+        "Found in a letter: ibuprofen, which is not in the medicine list",
+        "Checking 19 medical rules",
+        "The rules found 4 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "James Okafor is a 71-year-old male with chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension.",
+            "sources": [
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest important values: eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, blood pressure 138/78 mmHg on July 15, 2026.",
+            "sources": [
+              "R10",
+              "R11",
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Medicines: Apixaban 5 mg twice a day, Metoprolol succinate 50 mg once a day, Losartan 50 mg once a day.",
+            "sources": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Phone call on December 29, 2026: patient reports being more tired than usual for two weeks and wants to discuss knee pain.",
+            "sources": [
+              "R25"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Letter from urgent care clinic on December 19, 2026: right knee pain after gardening, X-ray showed no fracture, prescribed ibuprofen 600 mg three times a day for three weeks.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Is the ibuprofen still being taken? The urgent care clinic prescribed it on December 19, 2026, but it is not on the medicine list.",
+            "sources": [
+              "R27",
+              "R6"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Has the planned repeat kidney test in October 2026 been done?",
+            "sources": [
+              "R10",
+              "R14",
+              "R18",
+              "R26"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Are there signs of blood loss? Hemoglobin is low and you are on a blood thinner.",
+            "sources": [
+              "R11",
+              "R15",
+              "R19",
+              "R6",
+              "R25"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello James, see you on Monday, January 4, 2027 at 09:40. Please bring all medicines, also those from elsewhere or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    {
+      "question": "visit-grace",
+      "at": "2026-12-27T12:17:36.900Z",
+      "passed": true,
+      "mistakes": [],
+      "unknown": [
+        "change-dentist"
+      ],
+      "seconds": 9.1,
+      "units": 83,
+      "calls": 3,
+      "steps": [
+        "Opening the record of Grace Kim",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 1 visit note and 1 letter",
+        "Found in a letter: amoxicillin is planned",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "Grace Kim is a 45-year-old female with asthma and allergic rhinitis.",
+            "sources": [
+              "R1",
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest lung function: FEV1 81% of predicted, blood pressure 118/74 mmHg.",
+            "sources": [
+              "R15",
+              "R16"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Current medicines: albuterol inhaler as needed, budesonide-formoterol 160/4.5 mcg two puffs twice a day.",
+            "sources": [
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Albuterol refilled on December 11, 2026; budesonide-formoterol last dispensed July 10, 2026.",
+            "sources": [
+              "R4",
+              "R8"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Letter from dental office on December 18, 2026 about planned dental procedure and amoxicillin prescription.",
+            "sources": [
+              "R23"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Five albuterol inhalers dispensed in the past 12 months, last on December 11, 2026.",
+            "sources": [
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R9"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Budesonide-formoterol not refilled since July 10, 2026.",
+            "sources": [
+              "R8",
+              "R12"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You have a penicillin allergy. The dental office plans to give you amoxicillin. Do you want an alternative antibiotic?",
+            "sources": [
+              "R14",
+              "R23"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You have used five albuterol inhalers in the past year. How often do you use it now?",
+            "sources": [
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R9"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you used the budesonide-formoterol inhaler since July 2026?",
+            "sources": [
+              "R8",
+              "R12"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You are 45 years old. Have you had colorectal cancer screening?",
+            "sources": [
+              "R20"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Good morning, Grace. We meet on Monday, January 4, 2027 at 11:40. Please bring all your medicines, also those from elsewhere or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

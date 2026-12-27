@@ -1,0 +1,74 @@
+:host {
+  display: block;
+}
+
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--form);
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--form);
+  background: var(--paper);
+}
+
+details[open] summary::before {
+  background:
+    linear-gradient(var(--pen), var(--pen)) center / 11px 11px no-repeat,
+    var(--paper);
+}
+
+summary:hover {
+  text-decoration: underline;
+}
+
+pre {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--form);
+  background: var(--tint);
+  color: var(--pen);
+  font:
+    14px/1.55 ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.sql-word {
+  color: var(--form);
+  font-weight: 700;
+}
+
+.sql-comment {
+  color: var(--form);
+}
+
+.sql-text {
+  font-weight: 700;
+}
+
+p {
+  margin-top: 6px;
+  color: var(--form);
+  font-size: 15px;
+  font-stretch: var(--narrow);
+}

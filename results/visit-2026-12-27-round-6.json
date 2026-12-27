@@ -1,0 +1,87 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-6",
+    "exam": "visit",
+    "at": "2026-12-27T12:32:14.800Z",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "label": "Round 6",
+    "change": "Every new letter or call gets a line. Complaints that nobody mentioned are rejected. Tried with a second model.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-maria",
+      "at": "2026-12-27T12:32:14.800Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 38.2,
+      "units": 89,
+      "calls": 3,
+      "steps": [
+        "Opening the record of Maria Alvarez",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes",
+        "Found in a note: numb or tingling feet",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "summary",
+            "text": "You have type 2 diabetes and hypertension.",
+            "sources": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "You take Metformin and Lisinopril.",
+            "sources": [
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Your last HbA1c was 8.4 % on May 28, 2026.",
+            "sources": [
+              "R7"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Patient reported tingling in both feet at night for about a month.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "How long has your feet been tingling and how often does it happen?",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Do you have any other new symptoms?",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello Maria, your appointment is on Monday, January 4 at 9:00. Please bring all your medicines, including those from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

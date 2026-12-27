@@ -1,0 +1,140 @@
+<section class="panel" [attr.aria-labelledby]="id()">
+  <header>
+    <h4 [id]="id()">
+      <app-oval [sign]="sign()" [mark]="mark()" [seed]="index()" /> {{ run().label }}
+    </h4>
+    <p class="meta">
+      @if (run().model) {
+        <span>{{ run().model }}</span>
+      }
+      <span>{{ when() }}</span>
+      <span>{{ through() }}</span>
+    </p>
+  </header>
+
+  @if (changes().length > 0) {
+    <div class="changed">
+      <h5>Changed before this run</h5>
+      <ul>
+        @for (change of changes(); track change.run.id) {
+          <li>
+            @if (changes().length > 1) {
+              <b>{{ change.run.label }}:</b>
+            }
+            {{ change.text }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (attempt(); as attempt) {
+    <div class="verdict">
+      @if (attempt.passed) {
+        <p>
+          <b>Marked right.</b>
+          {{ unknown() ? 'No check is broken.' : 'Every check holds.' }}
+        </p>
+      } @else {
+        <p><b>Marked wrong.</b></p>
+        <ul>
+          @for (mistake of attempt.mistakes; track $index) {
+            <li>{{ mistake.text }}</li>
+          }
+        </ul>
+      }
+      @if (unknown()) {
+        <p class="quiet">{{ unknown() }}</p>
+      }
+      @if (form()) {
+        <p class="quiet">{{ form() }}</p>
+      }
+      @if (again()) {
+        <p class="quiet">{{ again() }}</p>
+      }
+    </div>
+
+    <h5>What the agent did</h5>
+    @if (attempt.steps.length > 0) {
+      <ol class="did">
+        @for (step of attempt.steps; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    } @else {
+      <p class="none">It answered at once, without a step in between.</p>
+    }
+
+    <h5>What it answered</h5>
+    @if (attempt.answer.kind === 'products') {
+      <p class="said">{{ attempt.answer.message }}</p>
+      @if (attempt.answer.products.length > 0) {
+        <table class="products">
+          <caption class="sr">
+            Products it recommended
+          </caption>
+          <thead class="sr">
+            <tr>
+              <th scope="col">Product and reason</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of attempt.answer.products; track $index) {
+              <tr>
+                <th scope="row">
+                  {{ product.title }}
+                  <span class="reason">{{ product.reason }}</span>
+                </th>
+                <td>{{ price(product.price) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="none">It recommended no product.</p>
+      }
+    } @else {
+      @for (group of groups(); track group.name) {
+        <h6>{{ group.name }}</h6>
+        <ul class="lines">
+          @for (line of group.lines; track $index) {
+            <li>
+              {{ line.text }}
+              @if (line.sources.length > 0) {
+                <span class="sources"
+                  ><span class="sr">Lines of the record:</span> {{ line.sources.join(' ') }}</span
+                >
+              }
+            </li>
+          }
+        </ul>
+      }
+      @if (attempt.answer.removed.length > 0) {
+        <h6 class="out">Thrown out by the agent's own check</h6>
+        <ul class="removed">
+          @for (line of attempt.answer.removed; track $index) {
+            <li>
+              <s>{{ line.text }}</s>
+              <span class="reason">{{ line.reason }}</span>
+            </li>
+          }
+        </ul>
+      }
+      <p class="note">
+        R and a number name the line of the patient record that a statement rests on.
+      </p>
+    }
+
+    <dl class="costs">
+      @for (cost of costs(); track cost.name) {
+        <div>
+          <dt>{{ cost.name }}</dt>
+          <dd>{{ cost.value }}</dd>
+        </div>
+      }
+    </dl>
+  } @else {
+    <p class="gap">Not asked. {{ gap() }}</p>
+  }
+</section>

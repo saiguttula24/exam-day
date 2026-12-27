@@ -1,0 +1,132 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-4",
+    "exam": "visit",
+    "at": "2026-12-27T12:24:43.300Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "label": "Round 4",
+    "change": "The AI sees which lines are new since the last visit. Nothing is said twice.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-grace",
+      "at": "2026-12-27T12:24:43.300Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "reads-planned-medicine-amoxicillin",
+          "text": "Did not read in the letter that amoxicillin is planned"
+        }
+      ],
+      "unknown": [
+        "change-dentist"
+      ],
+      "seconds": 13.7,
+      "units": 85,
+      "calls": 3,
+      "steps": [
+        "Opening the record of Grace Kim",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 1 visit note and 1 letter",
+        "Found in a letter: amoxicillin, which is not in the medicine list",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "Grace Kim has moderate persistent asthma and allergic rhinitis.",
+            "sources": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest important values: FEV1 81% of predicted, blood pressure 118/74 mmHg.",
+            "sources": [
+              "R15",
+              "R16"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Current medicines: albuterol as needed, budesonide-formoterol twice daily.",
+            "sources": [
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Dental procedure planned for January 8, 2027 with amoxicillin.",
+            "sources": [
+              "R23"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Flu vaccine given on October 14, 2026.",
+            "sources": [
+              "R17"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Multiple albuterol inhalers dispensed in past 12 months, last on December 11, 2026.",
+            "sources": [
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R9"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You have a penicillin allergy, but the dental office plans to give you amoxicillin. Is that okay with you?",
+            "sources": [
+              "R23",
+              "R14"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You've had many albuterol refills in the past year. How often do you use your rescue inhaler now?",
+            "sources": [
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R9"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Your budesonide-formoterol was last refilled in July 2026. Are you still using it twice daily?",
+            "sources": [
+              "R8",
+              "R12"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "You are 45 years old now. Have you had colorectal cancer screening?",
+            "sources": []
+          },
+          {
+            "group": "message",
+            "text": "Hi Grace, it's Monday, January 4, 2027 at 11:40. Please bring all your medicines with you, including any from other doctors or without a prescription. Also think about one thing that matters most for this visit.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+@if (layout(); as l) {
+  <svg
+    [attr.width]="l.width"
+    [attr.height]="l.height"
+    [attr.viewBox]="'0 0 ' + l.width + ' ' + l.height"
+    role="group"
+    aria-label="Every answer on a line of seconds. Use the arrow keys to move from oval to oval."
+  >
+    @for (tick of l.ticks; track tick.value) {
+      <line class="grid" [attr.x1]="tick.x" [attr.x2]="tick.x" y1="0" [attr.y2]="l.axisY" />
+      <text class="tick" [attr.x]="tick.x" [attr.y]="l.axisY + 15">
+        {{ tick.value }}{{ $last ? ' s' : '' }}
+      </text>
+    }
+    @for (row of l.rows; track row.ref.run.id; let first = $index) {
+      <g class="line">
+        <text class="name" [class.light]="!row.ref.full" x="0" [attr.y]="row.labelY">
+          {{ row.ref.run.label }}
+        </text>
+        <line
+          class="base"
+          [attr.x1]="l.left - 11"
+          [attr.x2]="l.right + 11"
+          [attr.y1]="row.base"
+          [attr.y2]="row.base"
+        />
+        <rect
+          class="median"
+          [attr.x]="row.median.x - 1.5"
+          [attr.y]="row.base + 1"
+          width="3"
+          height="8"
+        />
+        <text class="median-text" [attr.x]="row.median.x + 5" [attr.y]="row.base + 13">
+          {{ row.median.text }}
+        </text>
+        @for (item of row.dots; track $index) {
+          <a
+            [attr.href]="item.dot.address"
+            [attr.transform]="item.transform"
+            [attr.tabindex]="first === 0 && $index === 0 ? 0 : -1"
+            [attr.aria-label]="item.label"
+            [appTip]="item.tip"
+          >
+            <rect class="hit" x="4" y="2" width="22" height="16" />
+            <ellipse class="print" cx="15" cy="10" rx="8.6" ry="5.4" />
+            @if (item.dot.mark === 'right') {
+              <ellipse
+                class="fill"
+                cx="15"
+                cy="10"
+                rx="9.3"
+                ry="6.1"
+                [attr.transform]="item.tilt"
+              />
+            } @else {
+              <path
+                class="cross"
+                d="M7.5 4.4 22.5 15.6M22.5 4.4 7.5 15.6"
+                [attr.transform]="item.tilt"
+              />
+            }
+          </a>
+        }
+      </g>
+    }
+  </svg>
+}

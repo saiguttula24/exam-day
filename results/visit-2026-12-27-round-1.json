@@ -1,0 +1,150 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-1",
+    "exam": "visit",
+    "at": "2026-12-27T12:14:35.000Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "label": "Round 1",
+    "change": "The first run with a real AI model.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-james",
+      "at": "2026-12-27T12:14:35.000Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "finds-anticoagulant-nsaid",
+          "text": "This was missing: Ibuprofen together with his blood thinner"
+        },
+        {
+          "check": "finds-kidney-nsaid",
+          "text": "This was missing: Ibuprofen although his kidneys are weak"
+        },
+        {
+          "check": "reads-takes-medicine-ibuprofen",
+          "text": "Did not read in the letter that he takes ibuprofen"
+        },
+        {
+          "check": "asks-ibuprofen",
+          "text": "No question is about the ibuprofen"
+        },
+        {
+          "check": "message",
+          "text": "The message does not have the day"
+        },
+        {
+          "check": "message",
+          "text": "The message does not have the time"
+        }
+      ],
+      "unknown": [
+        "change-ibuprofen",
+        "change-tiredness"
+      ],
+      "passedThen": false,
+      "seconds": 17,
+      "units": 88,
+      "calls": 3,
+      "steps": [
+        "Opening the record of James Okafor",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes and 1 letter",
+        "Found in a note: more tired than usual",
+        "Checking 19 medical rules",
+        "The rules found 2 points that need attention",
+        "Looking at the notes once more",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "James Okafor is a 71-year-old male with chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension.",
+            "sources": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "He takes Apixaban 5 mg twice daily, Metoprolol succinate 50 mg once daily, and Losartan 50 mg once daily.",
+            "sources": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest results from 2026-07-15 show eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, and blood pressure 138/78 mmHg.",
+            "sources": [
+              "R10",
+              "R11",
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "On 2026-12-29, patient called to confirm appointment and reported more tired than usual for two weeks.",
+            "sources": [
+              "R25"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "On 2026-12-19, urgent care clinic letter reports right knee pain after gardening and prescribed ibuprofen 600 mg three times a day.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "How would you describe the intensity of your knee pain on a scale of 1-10?",
+            "sources": [
+              "R3",
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "What activities make your knee pain worse?",
+            "sources": [
+              "R3",
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you noticed any swelling or stiffness in your knee?",
+            "sources": [
+              "R3",
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Are you taking any other medications besides those listed?",
+            "sources": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello James, please bring your blood pressure monitor and any pain medication you're currently taking. We'll discuss your knee pain and tiredness during your appointment.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

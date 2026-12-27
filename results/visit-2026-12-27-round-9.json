@@ -1,0 +1,226 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-9",
+    "exam": "visit",
+    "at": "2026-12-27T12:40:50.700Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "label": "Round 9",
+    "change": "The AI no longer asks what a rule already asks.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-maria",
+      "at": "2026-12-27T12:40:50.700Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 5.4,
+      "units": 52,
+      "calls": 3,
+      "steps": [
+        "Opening the record of Maria Alvarez",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes",
+        "Found in a note: numb or tingling feet",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "summary",
+            "text": "Maria Alvarez is a 58-year-old woman with type 2 diabetes since 2019 and hypertension since 2016.",
+            "sources": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Her latest HbA1c is 8.4% (high), blood pressure 142/86 mmHg, LDL cholesterol 131 mg/dL, weight 84.6 kg.",
+            "sources": [
+              "R7",
+              "R10",
+              "R9",
+              "R11"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "She takes metformin 1000 mg twice daily and lisinopril 10 mg once daily.",
+            "sources": [
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Her last foot exam was normal on May 28, 2026.",
+            "sources": [
+              "R19"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Phone call on October 2, 2026: patient reports tingling in both feet at night for about a month.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Patient called to ask for a refill.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "When did the numbness or tingling in your feet begin, and is it getting worse?",
+            "sources": [
+              "R27",
+              "R19",
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had an HbA1c test somewhere else since May 2026?",
+            "sources": [
+              "R7",
+              "R28",
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a urine test for your kidneys since June 2025?",
+            "sources": [
+              "R13",
+              "R2"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello Maria, your appointment is on Monday, January 4 at 9:00. Please bring all your medicines, also from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    {
+      "question": "visit-james",
+      "at": "2026-12-27T12:40:56.100Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 8.9,
+      "units": 55,
+      "calls": 3,
+      "steps": [
+        "Opening the record of James Okafor",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes and 1 letter",
+        "Found in a note: more tired than usual",
+        "Found in a letter: ibuprofen, which is not in the medicine list",
+        "Checking 19 medical rules",
+        "The rules found 4 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "summary",
+            "text": "James Okafor, 71, has chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension.",
+            "sources": [
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Current medicines: apixaban 5 mg twice daily, metoprolol succinate 50 mg once daily, losartan 50 mg once daily.",
+            "sources": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Latest results: eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, blood pressure 138/78 mmHg.",
+            "sources": [
+              "R10",
+              "R11",
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Phone call on December 29, 2026: patient reports more tired than usual for two weeks.",
+            "sources": [
+              "R25"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Letter from urgent care clinic on December 19, 2026: right knee pain after gardening, prescribed ibuprofen 600 mg three times daily for three weeks.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Flu vaccine given on October 12, 2026.",
+            "sources": [
+              "R20"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+            "sources": [
+              "R27",
+              "R6"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a blood test somewhere else since July 2026?",
+            "sources": [
+              "R10",
+              "R14",
+              "R18",
+              "R26"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you noticed any bleeding, black stools or unusual bruises?",
+            "sources": [
+              "R11",
+              "R15",
+              "R19",
+              "R6",
+              "R25"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello James, your appointment is on Monday, January 4 at 9:40. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

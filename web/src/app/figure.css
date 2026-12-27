@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--form);
+}
+
+figure {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-rows: auto 1fr;
+  gap: 8px 48px;
+  align-items: start;
+}
+
+figcaption {
+  color: var(--mark);
+}
+
+h4 {
+  max-width: 17em;
+  color: var(--form);
+  font-size: clamp(24px, 2.3vw, 31px);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 34em;
+  margin-top: 10px;
+}
+
+.drawing {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+app-sql {
+  grid-column: 1;
+}
+
+@media (max-width: 1023px) {
+  figure {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .drawing {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 10px;
+  }
+}

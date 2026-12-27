@@ -1,0 +1,192 @@
+<section
+  class="sheet"
+  [class.single]="strips().length === 1"
+  [class.many]="runs().length > 4"
+  [class.pane]="paneOpen()"
+  [class.stacked]="wide() && !sideBySide()"
+  [class.changes]="hasChanges()"
+  aria-labelledby="sheet-title"
+>
+  <header class="bar">
+    <h2 id="sheet-title">{{ exam().title }}</h2>
+    <p class="about">
+      {{ exam().agent.about }}
+      <span class="links">
+        <a [href]="exam().agent.url">Try the agent</a>
+        @if (exam().agent.code; as code) {
+          <a [href]="code">Read its code</a>
+        }
+      </span>
+    </p>
+  </header>
+
+  <div class="tools">
+    <form class="filters" (submit)="$event.preventDefault()">
+      <label class="tick">
+        <input type="checkbox" [checked]="filter().wrongOnly" (change)="setWrongOnly($event)" />
+        <span class="box"></span>
+        Wrong answers only
+      </label>
+      @if (topics().length > 1) {
+        <label class="pick">
+          Topic
+          <select (change)="setTopic($event)">
+            <option value="" [selected]="filter().topic === null">All topics</option>
+            @for (topic of topics(); track topic) {
+              <option [value]="topic" [selected]="filter().topic === topic">{{ topic }}</option>
+            }
+          </select>
+        </label>
+      }
+      <output class="count" aria-live="polite">{{ shownWords() }}</output>
+    </form>
+    <app-run-bar [of]="scroller()" />
+    <ul class="legend" aria-label="How to read the ovals">
+      <li><app-oval mark="right" [seed]="3" /> Right</li>
+      <li><app-oval mark="wrong" [seed]="5" /> Wrong</li>
+      <li><app-oval /> Not asked</li>
+    </ul>
+  </div>
+
+  <div class="body">
+    <ol class="key" aria-label="The runs, one column of ovals for each">
+      @for (entry of key(); track entry.run.id) {
+        <li>
+          <app-oval [sign]="entry.sign" />
+          <span class="who">
+            <b>{{ entry.run.label }}</b>
+            <span class="score">{{ entry.score }}</span>
+            @if (entry.coverage) {
+              <span class="covered">{{ entry.coverage }}</span>
+            }
+          </span>
+          @if (entry.run.change) {
+            <span class="change">{{ entry.run.change }}</span>
+          }
+        </li>
+      }
+    </ol>
+
+    <div
+      class="strips darken"
+      (keydown)="onKey($event)"
+      (mouseleave)="look(null)"
+      (focusout)="look(null)"
+      [style.--runs]="runs().length"
+      [style.--strips]="strips().length"
+    >
+      @for (strip of strips(); track strip[0]!.question.id) {
+        <div class="scroller" [appRunScroll]="group">
+          <table class="strip" role="table">
+            <caption class="sr">
+              {{
+                nounHead()
+              }}
+              {{
+                strip[0]!.question.number
+              }}
+              to
+              {{
+                strip.at(-1)!.question.number
+              }}
+            </caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="no" role="columnheader" scope="col" data-stays>No.</th>
+                <th class="text" role="columnheader" scope="col" data-stays>{{ nounHead() }}</th>
+                @for (run of runs(); track run.id; let column = $index) {
+                  <th class="col" role="columnheader" scope="col" data-run>
+                    <span aria-hidden="true">{{ signs()[column] }}</span>
+                    <span class="sr">{{ run.label }}</span>
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              @for (row of strip; track row.question.id) {
+                <tr
+                  role="row"
+                  [class.off]="!row.shown"
+                  [class.out]="markOut(row.index)"
+                  [class.open]="openCell()?.row === row.index"
+                  [class.new-topic]="row.newTopic"
+                  (mouseenter)="look(row.index)"
+                  (focusin)="look(row.index)"
+                >
+                  <th class="no" role="rowheader" scope="row">{{ row.question.number }}</th>
+                  <td class="text" role="cell" [attr.title]="row.question.text">
+                    <span class="topic">{{ row.question.topic }}</span>
+                    <span class="asks">{{ row.question.text }}</span>
+                  </td>
+                  @for (mark of row.marks; track $index; let column = $index) {
+                    <td class="col" role="cell">
+                      @if (mark === 'empty') {
+                        <span
+                          class="cell"
+                          role="img"
+                          tabindex="-1"
+                          [attr.data-row]="row.index"
+                          [attr.data-column]="column"
+                          [attr.aria-label]="label(row.question, column, mark)"
+                        >
+                          <app-oval [sign]="signs()[column]!" />
+                        </span>
+                      } @else {
+                        <a
+                          class="cell"
+                          [href]="address(row.question, runs()[column]!)"
+                          [attr.tabindex]="row.shown ? tabindex(row.index, column) : -1"
+                          [attr.data-row]="row.index"
+                          [attr.data-column]="column"
+                          [attr.aria-label]="label(row.question, column, mark)"
+                          [attr.aria-current]="
+                            openCell()?.row === row.index && openCell()?.column === column
+                              ? 'true'
+                              : null
+                          "
+                        >
+                          <app-oval
+                            [sign]="signs()[column]!"
+                            [mark]="mark"
+                            [seed]="row.index * 9 + column"
+                            [style.--wait]="wait(row.index, column)"
+                          />
+                        </a>
+                      }
+                    </td>
+                  }
+                </tr>
+                @if (!wide() && open()?.question === row.question) {
+                  <tr class="answer-row" role="row">
+                    <td role="cell">
+                      <app-answer
+                        [exam]="exam()"
+                        [files]="files()"
+                        [question]="open()!.question"
+                        [run]="open()!.run"
+                      />
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    @if (paneOpen()) {
+      <app-answer
+        class="beside"
+        [exam]="exam()"
+        [files]="files()"
+        [question]="open()!.question"
+        [run]="open()!.run"
+      />
+    }
+  </div>
+
+  @if (again()) {
+    <p class="again">{{ again() }}</p>
+  }
+</section>

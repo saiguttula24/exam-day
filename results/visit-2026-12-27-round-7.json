@@ -1,0 +1,514 @@
+{
+  "run": {
+    "id": "visit-2026-12-27-round-7",
+    "exam": "visit",
+    "at": "2026-12-27T12:33:53.100Z",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "label": "Round 7",
+    "change": "The same version with the first model again.",
+    "through": "code"
+  },
+  "attempts": [
+    {
+      "question": "visit-maria",
+      "at": "2026-12-27T12:33:53.100Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 63.7,
+      "units": 133,
+      "calls": 3,
+      "steps": [
+        "Opening the record of Maria Alvarez",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes",
+        "Found in a note: numb or tingling feet",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "Maria Alvarez, 58, has type 2 diabetes since 2019 and hypertension since 2016.",
+            "sources": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest HbA1c is 8.4% (high), blood pressure 142/86 mmHg, LDL 131 mg/dL, weight 84.6 kg.",
+            "sources": [
+              "R7",
+              "R10",
+              "R9",
+              "R11"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "She takes Metformin 1000 mg twice a day and Lisinopril 10 mg once a day.",
+            "sources": [
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "A new phone call on October 2, 2026 mentions tingling in both feet at night for about a month.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Patient called on October 2, 2026 to ask for a refill and reported tingling in both feet at night for about a month.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Flu vaccine was given on September 30, 2026.",
+            "sources": [
+              "R18"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "When did the tingling in your feet start, and how often does it happen at night?",
+            "sources": [
+              "R27",
+              "R19",
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had your HbA1c blood test since May 2026?",
+            "sources": [
+              "R7",
+              "R28",
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a urine albumin test since June 2025?",
+            "sources": [
+              "R13",
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you noticed any changes in your vision or eyes?",
+            "sources": [
+              "R22",
+              "R2"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello Maria, your appointment is on Monday, January 4 at 9:00. Please bring all medicines you are taking, including any from other clinics or without a prescription. Also, please bring a list of any new symptoms or concerns you may have.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    {
+      "question": "visit-james",
+      "at": "2026-12-27T12:34:56.800Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 17.2,
+      "units": 102,
+      "calls": 3,
+      "steps": [
+        "Opening the record of James Okafor",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 2 visit notes and 1 letter",
+        "Found in a note: more tired than usual",
+        "Found in a letter: ibuprofen, which is not in the medicine list",
+        "Checking 19 medical rules",
+        "The rules found 4 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "summary",
+            "text": "James Okafor, 71, has chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension, and takes apixaban, metoprolol, and losartan.",
+            "sources": [
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Latest important values: eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, blood pressure 138/78 mmHg.",
+            "sources": [
+              "R10",
+              "R11",
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "He takes apixaban 5 mg twice a day, metoprolol succinate 50 mg once a day, and losartan 50 mg once a day.",
+            "sources": [
+              "R6",
+              "R7",
+              "R8"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Phone call on December 29, 2026: Patient called to confirm appointment, reports more tired than usual for two weeks, wants to talk about knee.",
+            "sources": [
+              "R25"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "Letter from urgent care clinic on December 19, 2026: Right knee pain after gardening, prescribed ibuprofen 600 mg three times a day for three weeks.",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Since when have you been more tired than usual?",
+            "sources": [
+              "R11",
+              "R15",
+              "R19",
+              "R6",
+              "R25"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "How often do you take the ibuprofen that was prescribed?",
+            "sources": [
+              "R27",
+              "R6",
+              "R10",
+              "R2",
+              "R8"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Since when have you had knee pain?",
+            "sources": [
+              "R27"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello James, your appointment is on Monday, January 4 at 9:40. Please bring all medicines, also from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    {
+      "question": "visit-robert",
+      "at": "2026-12-27T12:35:14.500Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 32.8,
+      "units": 128,
+      "calls": 4,
+      "steps": [
+        "Opening the record of Robert Novak",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 3 visit notes",
+        "Found in a note: prednisone, which is not in the medicine list",
+        "Checking 19 medical rules",
+        "The rules found 4 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record",
+        "Sending 2 statements back for a correction",
+        "Checking the corrected statements",
+        "Removed 1 statement that did not pass the check"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "Robert Novak, 67 years old, male, with COPD since 2019, former smoker (40 pack-years), and high cholesterol since 2012.",
+            "sources": [
+              "R1",
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Latest important values: FEV1 54% of predicted, oxygen saturation 94%, LDL cholesterol 78 mg/dL, blood pressure 128/76 mmHg.",
+            "sources": [
+              "R8",
+              "R9",
+              "R10",
+              "R11"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Medicines: Tiotropium inhaler 18 mcg once a day, Albuterol inhaler as needed, Atorvastatin 40 mg once a day.",
+            "sources": [
+              "R4",
+              "R5",
+              "R6"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Flu vaccine given on October 5, 2026.",
+            "sources": [
+              "R13"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Urgent care visit on October 27, 2026 for second COPD flare-up, treated with prednisone and an antibiotic.",
+            "sources": [
+              "R18"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had any more cough or shortness of breath since your last visit?",
+            "sources": [
+              "R18",
+              "R20",
+              "R1",
+              "R4"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a lung CT scan?",
+            "sources": [
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had an ultrasound of your aorta?",
+            "sources": [
+              "R2"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a pneumococcal vaccine?",
+            "sources": [
+              "R1"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello Robert, your appointment is on Monday, January 4 at 11:00. Please bring all your medicines with you, including any you get from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": [
+          {
+            "text": "Urgent care visit on March 17, 2026 for COPD flare-up, treated with prednisone for 5 days.",
+            "reason": "This is no news. Only lines marked NEW are changes."
+          }
+        ]
+      }
+    },
+    {
+      "question": "visit-grace",
+      "at": "2026-12-27T12:35:47.300Z",
+      "passed": true,
+      "mistakes": [],
+      "seconds": 36.1,
+      "units": 195,
+      "calls": 4,
+      "steps": [
+        "Opening the record of Grace Kim",
+        "Reading problems, medicines, allergies, results and prevention",
+        "Reading 1 visit note and 1 letter",
+        "Found in a letter: amoxicillin is planned",
+        "Checking 19 medical rules",
+        "The rules found 5 points that need attention",
+        "Writing the preparation",
+        "Checking every statement against the record"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "summary",
+            "text": "Grace Kim, 45, has moderate persistent asthma and allergic rhinitis.",
+            "sources": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "Her latest FEV1 is 81% of predicted and blood pressure is 118/74 mmHg.",
+            "sources": [
+              "R15",
+              "R16"
+            ]
+          },
+          {
+            "group": "summary",
+            "text": "She takes albuterol as needed and budesonide-formoterol twice daily.",
+            "sources": [
+              "R12",
+              "R13"
+            ]
+          },
+          {
+            "group": "changes",
+            "text": "A letter from a dental office says a dental procedure is planned for January 8, 2027, and amoxicillin 2 g is planned one hour before.",
+            "sources": [
+              "R23"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Do you have any allergies to penicillin or amoxicillin?",
+            "sources": [
+              "R23",
+              "R14"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "How many albuterol inhalers have you used in the past 12 months?",
+            "sources": [
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R9"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Are you still using your budesonide-formoterol inhaler?",
+            "sources": [
+              "R8",
+              "R12"
+            ]
+          },
+          {
+            "group": "questions",
+            "text": "Have you had a colorectal cancer screening?",
+            "sources": []
+          },
+          {
+            "group": "message",
+            "text": "Hello Grace, your appointment is on Monday, January 4 at 11:40. Please bring all your medicines, including any from other clinics or without a prescription.",
+            "sources": []
+          }
+        ],
+        "removed": []
+      }
+    },
+    {
+      "question": "visit-daniel",
+      "at": "2026-12-27T12:36:23.400Z",
+      "passed": false,
+      "mistakes": [
+        {
+          "check": "leftover",
+          "text": "Leaves something from its own notes or instructions in the text: “No results, no diagnosis, no advice about medicines.”"
+        }
+      ],
+      "passedThen": true,
+      "seconds": 28.6,
+      "units": 106,
+      "calls": 4,
+      "steps": [
+        "Opening the record of Daniel Weiss",
+        "Reading problems, allergies, results and prevention",
+        "Reading 1 visit note",
+        "Checking 19 medical rules",
+        "The rules found nothing that needs attention",
+        "Writing the preparation",
+        "Checking every statement against the record",
+        "Sending 3 statements back for a correction",
+        "Checking the corrected statements",
+        "Removed 3 statements that did not pass the check"
+      ],
+      "answer": {
+        "kind": "visit",
+        "lines": [
+          {
+            "group": "text",
+            "text": "Daniel Weiss is a 29-year-old male with no known allergies and no current medications.",
+            "sources": [
+              "R3"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Blood pressure 118/74 mmHg and heart rate 58 bpm at last visit in November 2025.",
+            "sources": [
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Runs three times a week and had a yearly check-up in November 2025 with no complaints.",
+            "sources": [
+              "R11"
+            ]
+          },
+          {
+            "group": "text",
+            "text": "Flu vaccine was given on October 22, 2026.",
+            "sources": [
+              "R6"
+            ]
+          },
+          {
+            "group": "message",
+            "text": "Hello Daniel, your appointment is on Monday, January 4 at 12:20. Please bring all medicines, also from other clinics or without a prescription. No results, no diagnosis, no advice about medicines.",
+            "sources": []
+          }
+        ],
+        "removed": [
+          {
+            "text": "Any new complaints since your last visit?",
+            "reason": "Names no line of the record."
+          },
+          {
+            "text": "Any concerns about the sports physical?",
+            "reason": "Names no line of the record."
+          },
+          {
+            "text": "Are you still running three times a week?",
+            "reason": "Names no line of the record."
+          }
+        ]
+      }
+    }
+  ]
+}

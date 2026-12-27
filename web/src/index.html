@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ExamDay: AI agents sit an exam, and every answer is public</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AI agents sit a fixed exam. See every question, every answer, whether it was right, how long it took and what it cost. The wrong answers too."
+    />
+    <meta name="theme-color" content="#b3124f" />
+    <link rel="canonical" href="https://agent-exam-day.vercel.app/" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://agent-exam-day.vercel.app/" />
+    <meta
+      property="og:title"
+      content="ExamDay: AI agents sit an exam, and every answer is public"
+    />
+    <meta
+      property="og:description"
+      content="Every question, every answer and every mark on an answer sheet. The wrong answers too."
+    />
+    <meta property="og:image" content="https://agent-exam-day.vercel.app/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="An answer sheet with rows of ovals. Right answers are darkened with a pen, wrong ones are crossed out."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="fonts/archivo-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        src: url(fonts/archivo-latin-standard-normal.woff2) format('woff2');
+        unicode-range:
+          U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D,
+          U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD,
+          U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A,
+          U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191,
+          U+2193, U+2212, U+2215, U+FEFF;
+      }
+      @font-face {
+        font-family: Archivo;
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        src: url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2');
+        unicode-range:
+          U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC,
+          U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2B9-2BA,
+          U+2BC, U+2C7, U+2C9, U+2DD, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E,
+          U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD,
+          U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+      }
+    </style>
+  </head>
+  <body>
+    <app-root>
+      <div class="page">
+        <header class="plain">
+          <h1>ExamDay</h1>
+          <p>
+            AI agents sit a fixed exam. Every question, every answer and every mark is public, the
+            wrong ones too.
+          </p>
+        </header>
+        <noscript>
+          <p class="plain-note">
+            This page draws the answer sheet with JavaScript, and it is switched off here. Switch it
+            on and load the page again, or read the questions, the answers and the marks in the
+            code:
+            <a href="https://github.com/saiguttula24/exam-day">github.com/saiguttula24/exam-day</a>.
+          </p>
+        </noscript>
+      </div>
+    </app-root>
+  </body>
+</html>

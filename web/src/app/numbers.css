@@ -1,0 +1,374 @@
+:host {
+  display: block;
+}
+
+.numbers {
+  margin-top: 72px;
+  padding-top: 12px;
+  border-top: 2px solid var(--form);
+}
+
+h2 {
+  color: var(--form);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  font-stretch: 66%;
+  line-height: 1.05;
+}
+
+.lead {
+  max-width: 46em;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.exam {
+  margin-top: 36px;
+}
+
+.more {
+  padding-top: 12px;
+  border-top: 1px solid var(--form);
+  color: var(--form);
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+h3 {
+  padding-bottom: 8px;
+  color: var(--form);
+  font-size: 24px;
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 1.2;
+}
+
+app-oval {
+  width: 24px;
+  height: 16px;
+}
+
+a {
+  display: inline-flex;
+}
+
+a:hover app-oval {
+  transform: scale(1.15);
+}
+
+/* Runs that left questions out: thinner type and a lighter stroke, the text keeps its contrast */
+.value.light,
+.amount.light {
+  color: var(--pen-light);
+  font-weight: 500;
+}
+
+.name.light {
+  font-weight: 500;
+}
+
+.bar.light,
+.stroke.light {
+  background: color-mix(in srgb, var(--pen) 45%, var(--paper));
+}
+
+/* A drawing with one column per run scrolls sideways when the runs do not fit. Its labels stay. */
+.scroller {
+  /* Holds what is hidden for the eye and placed out of the flow, so that it scrolls along */
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--form) transparent;
+  scrollbar-width: thin;
+}
+
+.scroller.more-after {
+  box-shadow: 2px 0 0 var(--form);
+}
+
+app-run-bar {
+  margin-bottom: 6px;
+}
+
+/* Run after run: one column per run */
+.rounds {
+  --what: 150px;
+  --column: 40px;
+  min-width: calc(var(--what) + var(--runs) * var(--column));
+  color: var(--form);
+  font-stretch: var(--narrow);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: var(--what) repeat(var(--runs), minmax(var(--column), 1fr));
+  align-items: end;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.band:first-child {
+  border-bottom-color: var(--form);
+}
+
+.what {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.at {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.band:first-child .at {
+  min-height: 28px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+
+.value {
+  margin-top: 3px;
+  color: var(--pen);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bars .at {
+  height: 96px;
+}
+
+.bars .value {
+  margin: 0 0 3px;
+}
+
+.bar {
+  width: 7px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--pen);
+}
+
+/* Questions that divide the runs: a small sheet */
+.divided {
+  --asks: 120px;
+  --column: 32px;
+  min-width: calc(30px + var(--asks) + var(--runs) * var(--column));
+}
+
+.divided .row {
+  display: grid;
+  grid-template-columns: 30px minmax(var(--asks), 1fr) repeat(var(--runs), var(--column));
+  align-items: stretch;
+  min-height: 34px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--form);
+  font-stretch: var(--narrow);
+}
+
+.divided .head {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.divided .no,
+.divided .asks {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+}
+
+.divided .no {
+  left: 0;
+  justify-content: flex-end;
+  padding-right: 9px;
+  font-weight: 700;
+}
+
+.divided .asks {
+  left: 30px;
+  padding: 4px 10px 4px 0;
+  line-height: 1.25;
+}
+
+.more-before .asks,
+.more-before .what {
+  box-shadow: inset -2px 0 0 var(--form);
+}
+
+.divided .col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tint);
+}
+
+.divided .col a {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* What an answer costs: one stroke of the pen per run */
+.costs li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 96px;
+  gap: 12px;
+  align-items: center;
+  min-height: 34px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.name {
+  color: var(--form);
+  font-stretch: var(--narrow);
+  font-weight: 700;
+}
+
+.track {
+  display: block;
+}
+
+.stroke {
+  display: block;
+  height: 7px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--pen);
+}
+
+.amount {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .numbers {
+    margin-top: 48px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .exam {
+    margin-top: 28px;
+  }
+
+  .rounds {
+    --what: 0px;
+    --column: 30px;
+  }
+
+  .rounds .band {
+    grid-template-columns: repeat(var(--runs), minmax(var(--column), 1fr));
+  }
+
+  .what {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: var(--view, 100%);
+    padding-bottom: 6px;
+    box-shadow: none;
+  }
+
+  .band:first-child .what {
+    display: none;
+  }
+
+  .value {
+    font-size: 13px;
+    font-stretch: 70%;
+  }
+
+  app-oval {
+    width: 21px;
+    height: 14px;
+  }
+
+  .divided .row {
+    min-height: 40px;
+  }
+
+  .costs li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 6px 0;
+  }
+
+  .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .divided {
+    --asks: 64px;
+    --column: 28px;
+  }
+
+  .divided .col app-oval {
+    width: 24px;
+    max-width: 100%;
+    height: 16px;
+  }
+
+  /* More runs than fit next to a name: the name stands above its ovals, as on the sheet */
+  .divided.many {
+    --asks: 0px;
+  }
+
+  .divided.many .row {
+    grid-template-columns: 30px repeat(var(--runs), minmax(var(--column), 1fr));
+  }
+
+  .divided.many .row:not(.head) .no {
+    grid-row: span 2;
+  }
+
+  .divided.many .asks {
+    grid-column: 2 / -1;
+    justify-self: start;
+    width: calc(var(--view, 100%) - 30px);
+    box-shadow: none;
+  }
+
+  .divided.many .head .asks {
+    display: none;
+  }
+
+  .divided.many .row:not(.head) .col {
+    min-height: 36px;
+  }
+}

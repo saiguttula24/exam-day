@@ -1,0 +1,53 @@
+<header class="head">
+  <div class="masthead">
+    <h1>ExamDay</h1>
+    <p class="lead">
+      {{ count() }} AI {{ many() ? 'agents sit' : 'agent sits' }} a fixed exam. Every question,
+      every answer and every mark is on this sheet, the wrong ones too.
+    </p>
+    <dl class="fields">
+      @if (lastExam()) {
+        <div>
+          <dt>Date of the last exam</dt>
+          <dd>{{ lastExam() }}</dd>
+        </div>
+      }
+      <div>
+        <dt>Marked by</dt>
+        <dd>Code, no AI</dd>
+      </div>
+    </dl>
+  </div>
+
+  <nav class="candidates" aria-label="Choose an exam">
+    @for (candidate of candidates(); track candidate.exam.id) {
+      <a
+        class="candidate"
+        [href]="candidate.address"
+        [attr.aria-current]="candidate.exam.id === chosen().id ? 'page' : null"
+        [attr.aria-label]="candidate.label"
+      >
+        <span class="words">
+          <span class="label">Candidate</span>
+          <span class="name">{{ candidate.exam.agent.name }}</span>
+          <span class="label second">Right answers</span>
+          <span class="score">{{ candidate.score }}</span>
+          <span class="which">{{ candidate.which }}</span>
+          <span class="choice"
+            ><span class="box"></span
+            >{{
+              candidate.exam.id === chosen().id ? 'On the sheet below' : 'Show this sheet'
+            }}</span
+          >
+        </span>
+        @if (candidate.top; as top) {
+          <app-score-grid
+            [right]="top.score.right"
+            [asked]="top.score.asked"
+            [seed]="candidate.seed"
+          />
+        }
+      </a>
+    }
+  </nav>
+</header>

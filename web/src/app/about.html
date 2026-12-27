@@ -1,0 +1,80 @@
+<section class="about" aria-labelledby="about-title">
+  <h2 id="about-title">How marks are given</h2>
+  <div class="columns">
+    <div>
+      <p>
+        Code gives the marks, no AI. Every task has a list of checks: does every product cost less
+        than the limit, is it in stock, does the answer say that the shop has no bicycles, did the
+        agent read in the letter that the patient takes ibuprofen.
+      </p>
+      <p>One broken check and the answer is wrong. Open any oval to see the checks of its task.</p>
+      <p>
+        All results are real. They were recorded on {{ days() }}. The raw records of the first day
+        are public, and so is a list of <a [href]="records">what is missing in them</a>.
+      </p>
+    </div>
+
+    <div>
+      <h3>What this exam cannot tell</h3>
+      <ul class="limits">
+        <li>
+          The tasks were written by the person who built the agents, and the agents were improved
+          with these same tasks. Strangers will find tasks that fail.
+        </li>
+        <li>
+          Every task was asked once per run. An AI model can answer differently the next time.
+        </li>
+        <li>
+          The checks look at facts and at form, not at style, and they are strict. A true sentence
+          that forgets to show the product counts as wrong.
+        </li>
+        @if (markedAgain()) {
+          <li>
+            Some checks were written after answers had been read. These answers were marked again,
+            and the sheet says which scores changed.
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3>Run it yourself</h3>
+      <p>
+        Every command asks an agent through its public address and marks the answers. An agent
+        answers each visitor only a few times a day, so a whole exam can take several days.
+      </p>
+      <dl class="commands">
+        @for (command of commands(); track command.id) {
+          <div>
+            <dt>
+              <code>{{ command.whole }}</code>
+            </dt>
+            <dd>{{ command.name }}, all {{ command.all }}</dd>
+          </div>
+          @if (command.short) {
+            <div>
+              <dt>
+                <code>{{ command.short }}</code>
+              </dt>
+              <dd>Only the short exam, {{ command.quick }}</dd>
+            </div>
+          }
+        }
+        <div>
+          <dt><code>npm run numbers</code></dt>
+          <dd>Counts everything again. {{ counted() }}</dd>
+        </div>
+      </dl>
+      <p class="code"><a [href]="code">The code, the tasks and every raw result on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>
+    Built by Sai Guttula.
+    <a href="https://saiguttula24.github.io/">Portfolio</a>
+    <a href="https://github.com/saiguttula24">GitHub</a>
+    <a href="https://www.linkedin.com/in/sai-guttula">LinkedIn</a>
+  </p>
+</footer>

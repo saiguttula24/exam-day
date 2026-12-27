@@ -1,0 +1,193 @@
+<section class="numbers" aria-labelledby="numbers-title">
+  <h2 id="numbers-title">What the numbers say</h2>
+  @if (store.numbersFailed()) {
+    <p class="lead" role="alert">
+      The numbers could not be loaded. The answer sheet above is complete without them. Load the
+      page again to see the drawings.
+    </p>
+  } @else if (exams().length === 0) {
+    <p class="lead" role="status">Counting.</p>
+  } @else {
+    <p class="lead">
+      Every drawing here is built from a query, and a sentence that stops being true is no longer
+      shown. Every oval in a drawing opens its answer. {{ total() }}
+    </p>
+  }
+
+  @for (part of exams(); track part.exam.id) {
+    <section class="exam" [attr.aria-labelledby]="'numbers-' + part.exam.id">
+      <h3 [id]="'numbers-' + part.exam.id">{{ part.exam.title }}</h3>
+
+      @if (part.rounds; as figure) {
+        <app-figure
+          [title]="figure.title"
+          [text]="figure.text"
+          [table]="figure.table"
+          [sql]="figure.sql"
+          [version]="part.version"
+        >
+          <app-run-bar [of]="roundRuns" />
+          <div class="scroller" appRunScroll #roundRuns="runScroll">
+            <div class="rounds" [style.--runs]="figure.columns.length">
+              <div class="band">
+                <span class="what" data-stays>Run</span>
+                @for (column of figure.columns; track column.ref.run.id) {
+                  <span
+                    class="at"
+                    data-run
+                    tabindex="0"
+                    [appTip]="column.tip"
+                    [attr.aria-label]="column.tip"
+                    >{{ column.ref.sign }}</span
+                  >
+                }
+              </div>
+              <div class="band stacks">
+                <span class="what">Right and wrong {{ part.nouns.answers }}</span>
+                @for (column of figure.columns; track column.ref.run.id) {
+                  <span class="at">
+                    <span class="stack">
+                      @for (dot of column.dots; track $index) {
+                        <a
+                          [href]="dot.address"
+                          tabindex="-1"
+                          [attr.aria-label]="dotLabel(dot)"
+                          [appTip]="dotTip(dot)"
+                          ><app-oval [mark]="dot.mark" [seed]="$index + dot.question.number"
+                        /></a>
+                      }
+                    </span>
+                    <span class="value" [class.light]="!column.ref.full">{{ column.score }}</span>
+                  </span>
+                }
+              </div>
+              <div class="band bars">
+                <span class="what">Seconds for a typical {{ part.nouns.answer }}</span>
+                @for (column of figure.columns; track column.ref.run.id) {
+                  <span class="at">
+                    <span class="value" [class.light]="!column.ref.full">{{
+                      column.secondsText
+                    }}</span>
+                    <span
+                      class="bar"
+                      [class.light]="!column.ref.full"
+                      [style.height.%]="column.secondsShare"
+                    ></span>
+                  </span>
+                }
+              </div>
+              <div class="band bars">
+                <span class="what">Units per {{ part.nouns.answer }}</span>
+                @for (column of figure.columns; track column.ref.run.id) {
+                  <span class="at">
+                    <span class="value" [class.light]="!column.ref.full">{{
+                      column.unitsText
+                    }}</span>
+                    <span
+                      class="bar"
+                      [class.light]="!column.ref.full"
+                      [style.height.%]="column.unitsShare"
+                    ></span>
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </app-figure>
+      }
+
+      <app-figure
+        [title]="part.timeline.title"
+        [text]="part.timeline.text"
+        [table]="part.timeline.table"
+        [sql]="part.timeline.sql"
+        [version]="part.version"
+      >
+        <app-timeline [rows]="part.timeline.rows" />
+      </app-figure>
+
+      @if (part.costs; as figure) {
+        <app-figure
+          [title]="figure.title"
+          [text]="figure.text"
+          [table]="figure.table"
+          [sql]="figure.sql"
+          [version]="part.version"
+        >
+          <ul class="costs">
+            @for (row of figure.rows; track row.ref.run.id) {
+              <li tabindex="0" [appTip]="row.tip" [attr.aria-label]="row.tip">
+                <span class="name" [class.light]="!row.ref.full">{{ row.ref.run.label }}</span>
+                <span class="track"
+                  ><span
+                    class="stroke"
+                    [class.light]="!row.ref.full"
+                    [style.width.%]="row.share"
+                  ></span
+                ></span>
+                <span class="amount" [class.light]="!row.ref.full">{{ row.text }}</span>
+              </li>
+            }
+          </ul>
+        </app-figure>
+      }
+
+      @if (part.divided; as figure) {
+        <app-figure
+          [title]="figure.title"
+          [text]="figure.text"
+          [table]="figure.table"
+          [sql]="figure.sql"
+          [version]="part.version"
+        >
+          <app-run-bar [of]="dividedRuns" />
+          <div class="scroller" appRunScroll #dividedRuns="runScroll">
+            <div
+              class="divided"
+              [class.many]="figure.refs.length > 4"
+              [style.--runs]="figure.refs.length"
+            >
+              <div class="row head">
+                <span class="no" data-stays>No.</span>
+                <span class="asks" data-stays></span>
+                @for (ref of figure.refs; track ref.run.id) {
+                  <span class="col" data-run [appTip]="ref.run.label">{{ ref.sign }}</span>
+                }
+              </div>
+              @for (row of figure.rows; track row.question.id) {
+                <div class="row">
+                  <span class="no">{{ row.question.number }}</span>
+                  <span class="asks">{{ row.name }}</span>
+                  @for (dot of row.dots; track $index; let column = $index) {
+                    <span class="col">
+                      @if (dot) {
+                        <a
+                          [href]="dot.address"
+                          [attr.aria-label]="dotLabel(dot)"
+                          [appTip]="dotTip(dot)"
+                          ><app-oval
+                            [mark]="dot.mark"
+                            [sign]="figure.refs[column]!.sign"
+                            [seed]="column + row.question.number"
+                        /></a>
+                      } @else {
+                        <app-oval [sign]="figure.refs[column]!.sign" />
+                      }
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </app-figure>
+      }
+    </section>
+  }
+
+  @if (exams().length > 0) {
+    <p class="more">
+      The queries also count which checks fail most often and what an answer costs in every run.
+      <a [href]="findings">Read all findings and their limits on GitHub</a>
+    </p>
+  }
+</section>

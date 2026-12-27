@@ -1,0 +1,237 @@
+:host {
+  min-width: 0;
+}
+
+.panel > * {
+  max-width: 46rem;
+}
+
+.panel {
+  padding-top: 10px;
+  border-top: 2px solid var(--form);
+  color: var(--pen);
+}
+
+h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--form);
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1.2;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  color: var(--form);
+  font-size: 15px;
+  font-stretch: var(--narrow);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+h5,
+h6 {
+  margin: 20px 0 6px;
+  color: var(--form);
+  font-size: 15px;
+  font-weight: 700;
+  font-stretch: var(--narrow);
+  line-height: 1.3;
+}
+
+h6 {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.changed {
+  margin-top: 12px;
+  padding: 8px 12px 10px;
+  background: var(--tint);
+  color: var(--form);
+}
+
+.changed h5 {
+  margin: 0 0 2px;
+}
+
+.changed li + li {
+  margin-top: 4px;
+}
+
+/* The mark comes from the machine, so it is printed in its black */
+.verdict {
+  position: relative;
+  margin-top: 14px;
+  padding-left: 22px;
+  color: var(--mark);
+}
+
+.verdict::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 14px;
+  height: 8px;
+  background: var(--mark);
+}
+
+.verdict li {
+  position: relative;
+}
+
+.quiet {
+  margin-top: 6px;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.did {
+  counter-reset: step;
+}
+
+.did li {
+  position: relative;
+  padding-left: 26px;
+  counter-increment: step;
+}
+
+.did li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 18px;
+  color: var(--form);
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  text-align: right;
+}
+
+.none,
+.gap,
+.note {
+  color: var(--form);
+  font-stretch: 92%;
+}
+
+.gap {
+  margin-top: 14px;
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* A model can write a word that is longer than the line */
+.did li,
+.said,
+.products th,
+.lines li,
+.removed li {
+  overflow-wrap: anywhere;
+}
+
+/* The agent's own words stand on ruled lines, like handwriting on a form */
+.said {
+  font-size: 17px;
+  line-height: 28px;
+  white-space: pre-wrap;
+  background: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px);
+}
+
+.products {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.products tr {
+  border-top: 1px solid var(--rule);
+}
+
+.products tr:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.products th {
+  padding: 6px 12px 6px 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.products td {
+  padding: 6px 0;
+  font-weight: 700;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.reason {
+  display: block;
+  color: var(--pen-light);
+  font-weight: 400;
+}
+
+.lines li {
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+}
+
+.lines li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.sources {
+  color: var(--pen-light);
+  font-size: 14px;
+  font-stretch: var(--narrow);
+}
+
+.removed li {
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+}
+
+.removed s {
+  text-decoration-thickness: 1px;
+}
+
+.removed .reason {
+  color: var(--mark);
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  border: 1px solid var(--form);
+}
+
+.costs div {
+  padding: 4px 10px 5px;
+  border-right: 1px solid var(--form);
+  border-bottom: 1px solid var(--form);
+  margin: 0 -1px -1px 0;
+}
+
+.costs dt {
+  color: var(--form);
+  font-size: 13px;
+  font-stretch: var(--narrow);
+  line-height: 1.3;
+}
+
+.costs dd {
+  font-weight: 700;
+  line-height: 1.3;
+}

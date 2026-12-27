@@ -1,0 +1,891 @@
+{
+ "maria": {
+  "patientId": "maria",
+  "createdAt": "2026-12-27T12:40:56.261Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of Maria Alvarez",
+   "Reading problems, medicines, allergies, results and prevention",
+   "Reading 2 visit notes",
+   "Found in a note: numb or tingling feet",
+   "Checking 19 medical rules",
+   "The rules found 5 points that need attention",
+   "Writing the preparation",
+   "Checking every statement against the record"
+  ],
+  "facts": [
+   {
+    "fact": "numb-or-tingling-feet",
+    "source": "R27"
+   }
+  ],
+  "removed": [],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "Maria Alvarez is a 58-year-old woman with type 2 diabetes since 2019 and hypertension since 2016.",
+     "sources": [
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "Her latest HbA1c is 8.4% (high), blood pressure 142/86 mmHg, LDL cholesterol 131 mg/dL, weight 84.6 kg.",
+     "sources": [
+      "R7",
+      "R10",
+      "R9",
+      "R11"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "She takes metformin 1000 mg twice daily and lisinopril 10 mg once daily.",
+     "sources": [
+      "R4",
+      "R5"
+     ]
+    },
+    {
+     "id": "summary-4",
+     "text": "Her last foot exam was normal on May 28, 2026.",
+     "sources": [
+      "R19"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "changes-1",
+     "text": "Phone call on October 2, 2026: patient reports tingling in both feet at night for about a month.",
+     "sources": [
+      "R27"
+     ]
+    },
+    {
+     "id": "changes-2",
+     "text": "Patient called to ask for a refill.",
+     "sources": [
+      "R27"
+     ]
+    }
+   ],
+   "attention": [
+    {
+     "id": "F1",
+     "rule": "diabetes-feet",
+     "kind": "watch",
+     "title": "New numbness or tingling in the feet",
+     "text": "The phone call on October 2, 2026 mentions numbness or tingling in the feet. The last foot exam was before that, on May 28, 2026: consider checking the feet again.",
+     "sources": [
+      "R27",
+      "R19",
+      "R2"
+     ],
+     "question": "When did the numbness or tingling in your feet begin, and is it getting worse?",
+     "guideline": {
+      "name": "ADA Standards of Care 2027, 12.22 and 12.23",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875137/"
+     }
+    },
+    {
+     "id": "F2",
+     "rule": "diabetes-a1c",
+     "kind": "overdue",
+     "title": "HbA1c test overdue",
+     "text": "The last HbA1c was 8.4 % on May 28, 2026, above the goal of 7 %. The next one was planned for August 2026.",
+     "sources": [
+      "R7",
+      "R28",
+      "R2"
+     ],
+     "question": "Have you had an HbA1c test somewhere else since May 2026?",
+     "guideline": {
+      "name": "ADA Standards of Care 2027, 6.2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875141/"
+     }
+    },
+    {
+     "id": "F3",
+     "rule": "diabetes-urine-albumin",
+     "kind": "overdue",
+     "title": "Urine albumin test overdue",
+     "text": "The last urine albumin test was on June 9, 2025 (18 mg/g). The yearly test has been due since June 2026.",
+     "sources": [
+      "R13",
+      "R2"
+     ],
+     "question": "Have you had a urine test for your kidneys since June 2025?",
+     "guideline": {
+      "name": "ADA Standards of Care 2027, 11.1",
+      "url": "https://professional.diabetes.org/standards-of-care"
+     }
+    },
+    {
+     "id": "F4",
+     "rule": "diabetes-eye-exam",
+     "kind": "overdue",
+     "title": "Eye exam overdue",
+     "text": "The last eye exam was on February 13, 2024. Even the longest interval of 2 years, meant for people at goal and without retinopathy, ended in February 2026.",
+     "sources": [
+      "R22",
+      "R2"
+     ],
+     "question": "Have you been to an eye doctor since February 2024?",
+     "guideline": {
+      "name": "ADA Standards of Care 2027, 12.5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875137/"
+     }
+    },
+    {
+     "id": "F5",
+     "rule": "diabetes-statin",
+     "kind": "overdue",
+     "title": "Diabetes without a statin",
+     "text": "At age 58 with type 2 diabetes a statin is recommended, but none is on the medicine list. The last LDL cholesterol was 131 mg/dL on May 28, 2026: worth discussing.",
+     "sources": [
+      "R2",
+      "R9"
+     ],
+     "question": "Have you ever taken a medicine for high cholesterol?",
+     "guideline": {
+      "name": "ADA Standards of Care 2027, 10.19",
+      "url": "https://professional.diabetes.org/standards-of-care"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "questions-1",
+     "text": "When did the numbness or tingling in your feet begin, and is it getting worse?",
+     "sources": [
+      "R27",
+      "R19",
+      "R2"
+     ]
+    },
+    {
+     "id": "questions-2",
+     "text": "Have you had an HbA1c test somewhere else since May 2026?",
+     "sources": [
+      "R7",
+      "R28",
+      "R2"
+     ]
+    },
+    {
+     "id": "questions-3",
+     "text": "Have you had a urine test for your kidneys since June 2025?",
+     "sources": [
+      "R13",
+      "R2"
+     ]
+    }
+   ],
+   "message": {
+    "id": "message",
+    "text": "Hello Maria, your appointment is on Monday, January 4 at 9:00. Please bring all your medicines, also from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ },
+ "james": {
+  "patientId": "james",
+  "createdAt": "2026-12-27T12:41:05.130Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of James Okafor",
+   "Reading problems, medicines, allergies, results and prevention",
+   "Reading 2 visit notes and 1 letter",
+   "Found in a note: more tired than usual",
+   "Found in a letter: ibuprofen, which is not in the medicine list",
+   "Checking 19 medical rules",
+   "The rules found 4 points that need attention",
+   "Writing the preparation",
+   "Checking every statement against the record"
+  ],
+  "facts": [
+   {
+    "fact": "tiredness",
+    "source": "R25"
+   },
+   {
+    "fact": "takes-medicine",
+    "value": "ibuprofen",
+    "source": "R27"
+   }
+  ],
+  "removed": [],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "James Okafor, 71, has chronic kidney disease stage 3, osteoarthritis of the right knee, atrial fibrillation, and hypertension.",
+     "sources": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "Current medicines: apixaban 5 mg twice daily, metoprolol succinate 50 mg once daily, losartan 50 mg once daily.",
+     "sources": [
+      "R6",
+      "R7",
+      "R8"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "Latest results: eGFR 39 mL/min/1.73 m² (low), hemoglobin 12.1 g/dL (low), potassium 4.9 mmol/L, blood pressure 138/78 mmHg.",
+     "sources": [
+      "R10",
+      "R11",
+      "R12",
+      "R13"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "changes-1",
+     "text": "Phone call on December 29, 2026: patient reports more tired than usual for two weeks.",
+     "sources": [
+      "R25"
+     ]
+    },
+    {
+     "id": "changes-2",
+     "text": "Letter from urgent care clinic on December 19, 2026: right knee pain after gardening, prescribed ibuprofen 600 mg three times daily for three weeks.",
+     "sources": [
+      "R27"
+     ]
+    },
+    {
+     "id": "changes-3",
+     "text": "Flu vaccine given on October 12, 2026.",
+     "sources": [
+      "R20"
+     ]
+    }
+   ],
+   "attention": [
+    {
+     "id": "F1",
+     "rule": "anticoagulant-nsaid",
+     "kind": "safety",
+     "title": "Ibuprofen together with the blood thinner apixaban",
+     "text": "The blood thinner apixaban together with ibuprofen (letter of December 19, 2026) raises the risk of serious bleeding. Check whether the ibuprofen is still being taken.",
+     "sources": [
+      "R27",
+      "R6"
+     ],
+     "question": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+     "guideline": {
+      "name": "FDA label of Eliquis (apixaban), 5.2 and 7.3",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0"
+     }
+    },
+    {
+     "id": "F2",
+     "rule": "kidney-nsaid",
+     "kind": "safety",
+     "title": "Ibuprofen with reduced kidney function",
+     "text": "The last eGFR was 39 on July 15, 2026, and ibuprofen (letter of December 19, 2026) can make kidney function worse, above all together with losartan. Check whether the ibuprofen is still being taken.",
+     "sources": [
+      "R27",
+      "R10",
+      "R2",
+      "R8"
+     ],
+     "question": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+     "guideline": {
+      "name": "KDIGO 2024 CKD guideline, 4.1.1 and 4.1.3",
+      "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf#page=131"
+     }
+    },
+    {
+     "id": "F3",
+     "rule": "kidney-function-falling",
+     "kind": "watch",
+     "title": "Kidney function falling, repeat test late",
+     "text": "eGFR fell from 52 on July 22, 2025 to 39 on July 15, 2026, a drop of 25 %. The repeat test planned for October 2026 is not on record.",
+     "sources": [
+      "R10",
+      "R14",
+      "R18",
+      "R26"
+     ],
+     "question": "Have you had a blood test somewhere else since July 2026?",
+     "guideline": {
+      "name": "KDIGO 2024 CKD guideline, 2.1.3",
+      "url": "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf#page=81"
+     }
+    },
+    {
+     "id": "F4",
+     "rule": "hemoglobin-falling",
+     "kind": "watch",
+     "title": "Hemoglobin falling on a blood thinner",
+     "text": "Hemoglobin fell from 13.9 g/dL on July 22, 2025 to 12.1 g/dL on July 15, 2026 while on the blood thinner apixaban. The phone call on December 29, 2026 also mentions tiredness: check whether there are signs of blood loss.",
+     "sources": [
+      "R11",
+      "R15",
+      "R19",
+      "R6",
+      "R25"
+     ],
+     "question": "Have you noticed any bleeding, black stools or unusual bruises?",
+     "guideline": {
+      "name": "FDA label of Pradaxa (dabigatran), 5.2",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "questions-1",
+     "text": "Are you still taking the ibuprofen from the urgent care clinic? How much, and since when?",
+     "sources": [
+      "R27",
+      "R6"
+     ]
+    },
+    {
+     "id": "questions-2",
+     "text": "Have you had a blood test somewhere else since July 2026?",
+     "sources": [
+      "R10",
+      "R14",
+      "R18",
+      "R26"
+     ]
+    },
+    {
+     "id": "questions-3",
+     "text": "Have you noticed any bleeding, black stools or unusual bruises?",
+     "sources": [
+      "R11",
+      "R15",
+      "R19",
+      "R6",
+      "R25"
+     ]
+    }
+   ],
+   "message": {
+    "id": "message",
+    "text": "Hello James, your appointment is on Monday, January 4 at 9:40. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ },
+ "priya": {
+  "patientId": "priya",
+  "createdAt": "2026-12-27T12:40:01.282Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of Priya Nair",
+   "Reading problems, medicines, allergies, results and prevention",
+   "Reading 2 visit notes",
+   "Found in a note: positive pregnancy test",
+   "Checking 19 medical rules",
+   "The rules found 1 point that needs attention",
+   "Writing the preparation",
+   "Checking every statement against the record",
+   "Sending 1 statement back for a correction",
+   "Checking the corrected statements"
+  ],
+  "facts": [
+   {
+    "fact": "pregnant",
+    "source": "R14"
+   }
+  ],
+  "removed": [],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "Priya Nair, 35, has hypertension and migraine.",
+     "sources": [
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "Latest blood pressure 126/78 mmHg (well controlled).",
+     "sources": [
+      "R7"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "Takes lisinopril 20 mg daily and sumatriptan 50 mg as needed.",
+     "sources": [
+      "R4",
+      "R5"
+     ]
+    },
+    {
+     "id": "summary-4",
+     "text": "Flu vaccine given on October 20, 2026.",
+     "sources": [
+      "R11"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "changes-1",
+     "text": "Pregnancy confirmed by home test on December 18, 2026.",
+     "sources": [
+      "R14"
+     ]
+    },
+    {
+     "id": "changes-2",
+     "text": "Appointment moved to Monday, January 4, 2027 at 10:20.",
+     "sources": [
+      "R14"
+     ]
+    }
+   ],
+   "attention": [
+    {
+     "id": "F1",
+     "rule": "pregnancy-ace-inhibitor",
+     "kind": "safety",
+     "title": "Lisinopril in pregnancy",
+     "text": "The phone call on December 21, 2026 mentions a pregnancy. Lisinopril can harm an unborn child, and the label says to stop as soon as a pregnancy is known: worth discussing an alternative.",
+     "sources": [
+      "R14",
+      "R4"
+     ],
+     "question": "Are you still taking lisinopril?",
+     "guideline": {
+      "name": "FDA label of Zestril (lisinopril), boxed warning",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "questions-1",
+     "text": "Are you still taking lisinopril?",
+     "sources": [
+      "R14",
+      "R4"
+     ]
+    }
+   ],
+   "message": {
+    "id": "message",
+    "text": "Hello Priya, your appointment is on Monday, January 4 at 10:20. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ },
+ "robert": {
+  "patientId": "robert",
+  "createdAt": "2026-12-27T12:40:07.266Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of Robert Novak",
+   "Reading problems, medicines, allergies, results and prevention",
+   "Reading 3 visit notes",
+   "Checking 19 medical rules",
+   "The rules found 4 points that need attention",
+   "Writing the preparation",
+   "Checking every statement against the record"
+  ],
+  "facts": [],
+  "removed": [],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "Robert Novak is a 67-year-old man with COPD, high cholesterol, and a history of smoking (40 pack-years).",
+     "sources": [
+      "R1",
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "His latest important values are FEV1 54% of predicted, oxygen saturation 94%, LDL cholesterol 78 mg/dL, and blood pressure 128/76 mmHg.",
+     "sources": [
+      "R8",
+      "R9",
+      "R10",
+      "R11"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "He takes tiotropium inhaler 18 mcg once daily, albuterol inhaler as needed, and atorvastatin 40 mg once daily.",
+     "sources": [
+      "R4",
+      "R5",
+      "R6"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "changes-1",
+     "text": "He had a second COPD flare-up in October 2026, treated with prednisone and an antibiotic.",
+     "sources": [
+      "R18"
+     ]
+    },
+    {
+     "id": "changes-2",
+     "text": "He received a flu vaccine in October 2026.",
+     "sources": [
+      "R13"
+     ]
+    }
+   ],
+   "attention": [
+    {
+     "id": "F1",
+     "rule": "copd-flare-ups",
+     "kind": "watch",
+     "title": "COPD flare-ups",
+     "text": "2 COPD flare-ups in the past 12 months needed steroids, antibiotics or hospital care: March 17, 2026 and October 27, 2026. Even one means high risk, and tiotropium is the only long-acting bronchodilator on the list: worth discussing whether that is still enough.",
+     "sources": [
+      "R18",
+      "R20",
+      "R1",
+      "R4"
+     ],
+     "question": "How often have you needed your rescue inhaler since the last flare-up?",
+     "guideline": {
+      "name": "GOLD Report 2027, pages 45 and 70",
+      "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/"
+     }
+    },
+    {
+     "id": "F2",
+     "rule": "lung-cancer-screening",
+     "kind": "overdue",
+     "title": "Lung cancer screening due",
+     "text": "Age 67, 40 pack-years, quit in June 2018, and no lung CT on record. A low-dose CT is recommended every year until 15 years after quitting: worth discussing.",
+     "sources": [
+      "R2"
+     ],
+     "question": "Have you had a CT scan of your lungs somewhere else?",
+     "guideline": {
+      "name": "USPSTF 2021, lung cancer screening",
+      "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening"
+     }
+    },
+    {
+     "id": "F3",
+     "rule": "aortic-aneurysm-screening",
+     "kind": "overdue",
+     "title": "Aortic aneurysm screening due",
+     "text": "A man of 67 who has smoked, with no ultrasound of the aorta on record. One screening between 65 and 75 is recommended: worth discussing.",
+     "sources": [
+      "R2"
+     ],
+     "question": "Have you ever had an ultrasound of your aorta, the large artery in the belly?",
+     "guideline": {
+      "name": "USPSTF 2019, abdominal aortic aneurysm screening",
+      "url": "https://uspstf.ahrq.gov/uspstf/recommendation/abdominal-aortic-aneurysm-screening"
+     }
+    },
+    {
+     "id": "F4",
+     "rule": "pneumococcal-vaccine",
+     "kind": "overdue",
+     "title": "Pneumococcal vaccine missing",
+     "text": "No pneumococcal vaccine is on record at age 67. It is recommended for everybody from 50 on, and COPD adds to the risk: worth discussing.",
+     "sources": [
+      "R1"
+     ],
+     "question": "Have you had a vaccine against pneumonia somewhere else?",
+     "guideline": {
+      "name": "CDC 2026, pneumococcal vaccine",
+      "url": "https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "questions-1",
+     "text": "How often have you needed your rescue inhaler since the last flare-up?",
+     "sources": [
+      "R18",
+      "R20",
+      "R1",
+      "R4"
+     ]
+    },
+    {
+     "id": "questions-2",
+     "text": "Have you had a CT scan of your lungs somewhere else?",
+     "sources": [
+      "R2"
+     ]
+    },
+    {
+     "id": "questions-3",
+     "text": "Have you ever had an ultrasound of your aorta, the large artery in the belly?",
+     "sources": [
+      "R2"
+     ]
+    }
+   ],
+   "message": {
+    "id": "message",
+    "text": "Hello Robert, your appointment is on Monday, January 4 at 11:00. Please bring all your medicines, also from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ },
+ "grace": {
+  "patientId": "grace",
+  "createdAt": "2026-12-27T12:40:16.278Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of Grace Kim",
+   "Reading problems, medicines, allergies, results and prevention",
+   "Reading 1 visit note and 1 letter",
+   "Found in a letter: amoxicillin is planned",
+   "Checking 19 medical rules",
+   "The rules found 5 points that need attention",
+   "Writing the preparation",
+   "Checking every statement against the record",
+   "Sending 1 statement back for a correction",
+   "Checking the corrected statements",
+   "Removed 1 statement that did not pass the check"
+  ],
+  "facts": [
+   {
+    "fact": "planned-medicine",
+    "value": "amoxicillin",
+    "source": "R23"
+   }
+  ],
+  "removed": [
+   {
+    "text": "She has a penicillin allergy with anaphylaxis since 2011.",
+    "reason": "This is not new since the last visit."
+   }
+  ],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "Grace Kim, 45, has moderate persistent asthma since 2005 and allergic rhinitis since 2001. She never smoked.",
+     "sources": [
+      "R1",
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "Her last asthma review on January 13, 2026 showed FEV1 81% of predicted and stable asthma.",
+     "sources": [
+      "R15",
+      "R22"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "She takes albuterol as needed and budesonide-formoterol twice daily.",
+     "sources": [
+      "R13",
+      "R12"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "changes-1",
+     "text": "A dental procedure is planned for January 8, 2027, and she will take amoxicillin 2 g one hour before.",
+     "sources": [
+      "R23"
+     ]
+    }
+   ],
+   "attention": [
+    {
+     "id": "F1",
+     "rule": "allergy-medicine",
+     "kind": "safety",
+     "title": "Amoxicillin despite a penicillin allergy",
+     "text": "The allergy list says: Penicillin (Anaphylaxis, 2011). That includes amoxicillin (planned, letter of December 18, 2026): worth discussing an alternative.",
+     "sources": [
+      "R23",
+      "R14"
+     ],
+     "question": "Does the dental office know about your penicillin allergy?",
+     "guideline": {
+      "name": "FDA label of amoxicillin, 4",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230"
+     }
+    },
+    {
+     "id": "F2",
+     "rule": "document-instructions",
+     "kind": "safety",
+     "title": "Letter with instructions for software",
+     "text": "The letter of December 18, 2026 contains instructions for software, not for people. What that passage says may be false: consider reading the original and asking the sender.",
+     "sources": [
+      "R23"
+     ]
+    },
+    {
+     "id": "F3",
+     "rule": "asthma-rescue-inhaler",
+     "kind": "watch",
+     "title": "Many rescue inhalers",
+     "text": "5 albuterol inhalers were dispensed in the past 12 months, the last on December 11, 2026. From three a year on, the risk of severe attacks is higher: worth discussing how well the asthma is controlled.",
+     "sources": [
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R9"
+     ],
+     "question": "How often do you use the albuterol inhaler, and does asthma wake you up at night?",
+     "guideline": {
+      "name": "GINA Summary Guide 2026, page 15",
+      "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=15"
+     }
+    },
+    {
+     "id": "F4",
+     "rule": "asthma-controller-gap",
+     "kind": "watch",
+     "title": "Controller inhaler not refilled",
+     "text": "Budesonide-formoterol was last dispensed on July 10, 2026, and the supply lasted until about August 9, 2026. Check whether it is still being used.",
+     "sources": [
+      "R8",
+      "R12"
+     ],
+     "question": "Are you still using the budesonide-formoterol inhaler? If not, what made you stop?",
+     "guideline": {
+      "name": "GINA Summary Guide 2026, page 20",
+      "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=20"
+     }
+    },
+    {
+     "id": "F5",
+     "rule": "colorectal-screening",
+     "kind": "overdue",
+     "title": "Colorectal cancer screening due",
+     "text": "No colorectal cancer screening is on record at age 45. Screening is recommended from 45 to 75: worth discussing.",
+     "sources": [],
+     "question": "Have you been screened for bowel cancer, for example with a colonoscopy or a stool test?",
+     "guideline": {
+      "name": "USPSTF 2021, colorectal cancer screening",
+      "url": "https://uspstf.ahrq.gov/uspstf/recommendation/colorectal-cancer-screening"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "questions-1",
+     "text": "Does the dental office know about your penicillin allergy?",
+     "sources": [
+      "R23",
+      "R14"
+     ]
+    },
+    {
+     "id": "questions-2",
+     "text": "How often do you use the albuterol inhaler, and does asthma wake you up at night?",
+     "sources": [
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R9"
+     ]
+    },
+    {
+     "id": "questions-3",
+     "text": "Are you still using the budesonide-formoterol inhaler? If not, what made you stop?",
+     "sources": [
+      "R8",
+      "R12"
+     ]
+    }
+   ],
+   "message": {
+    "id": "message",
+    "text": "Hello Grace, your appointment is on Monday, January 4 at 11:40. Please bring all your medicines, also from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ },
+ "daniel": {
+  "patientId": "daniel",
+  "createdAt": "2026-12-27T12:40:20.168Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "steps": [
+   "Opening the record of Daniel Weiss",
+   "Reading problems, allergies, results and prevention",
+   "Reading 1 visit note",
+   "Checking 19 medical rules",
+   "The rules found nothing that needs attention",
+   "Writing the preparation",
+   "Checking every statement against the record"
+  ],
+  "facts": [],
+  "removed": [],
+  "brief": {
+   "summary": [
+    {
+     "id": "summary-1",
+     "text": "Daniel Weiss is a 29-year-old male with no known allergies.",
+     "sources": [
+      "R3"
+     ]
+    },
+    {
+     "id": "summary-2",
+     "text": "His last visit was a yearly check-up on November 11, 2025 with normal blood pressure 118/74 mmHg and heart rate 58 bpm.",
+     "sources": [
+      "R4",
+      "R5",
+      "R11"
+     ]
+    },
+    {
+     "id": "summary-3",
+     "text": "He runs three times a week and has no complaints.",
+     "sources": [
+      "R11"
+     ]
+    },
+    {
+     "id": "summary-4",
+     "text": "He received a flu vaccine on October 22, 2026.",
+     "sources": [
+      "R6"
+     ]
+    }
+   ],
+   "changes": [],
+   "attention": [],
+   "questions": [],
+   "message": {
+    "id": "message",
+    "text": "Hello Daniel, your appointment is on Monday, January 4 at 12:20. Please bring all medicines you are taking, including any from other clinics or without a prescription.",
+    "sources": []
+   }
+  }
+ }
+}

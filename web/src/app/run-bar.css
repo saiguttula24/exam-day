@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--form);
+  font-stretch: var(--narrow);
+}
+
+output {
+  margin-right: 8px;
+  color: var(--pen);
+  font-weight: 600;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--form);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--form);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* On the smallest phones the words get their own line, so that the two buttons stay together */
+@media (max-width: 359px) {
+  output {
+    flex-basis: 100%;
+  }
+}
+
+button:hover:not(:disabled) {
+  background: var(--tint);
+}
+
+button:disabled {
+  border-color: var(--rule);
+  color: var(--pen-light);
+  cursor: default;
+}

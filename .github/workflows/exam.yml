@@ -1,0 +1,84 @@
+name: Exam
+
+# Started by hand on the page "Actions". Asks an agent through its website, counts all numbers again and commits both.
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: Who sits the exam?
+        type: choice
+        options: [shop, visit]
+        required: true
+      length:
+        description: Quick asks 6 questions or prepares 2 visits. Full stops at the daily limit of 10 questions or 5 visits
+        type: choice
+        options: [quick, full]
+        required: true
+      change:
+        description: What changed since the last exam? One or two sentences for visitors
+        type: string
+
+permissions: {}
+
+# Two exams at the same time would use up each other's daily limit.
+concurrency:
+  group: exam
+
+jobs:
+  sit:
+    name: Sit the exam
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Ask the questions
+        env:
+          AGENT: ${{ inputs.agent }}
+          LENGTH: ${{ inputs.length }}
+          CHANGE: ${{ inputs.change }}
+        run: |
+          options=("--change=$CHANGE")
+          if [ "$LENGTH" = quick ]; then options+=(--quick); fi
+          node --import tsx runner/cli.ts "$AGENT" "${options[@]}"
+      - name: Count the numbers
+        run: npm run numbers
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: exam
+          path: |
+            results
+            web/public/data
+          if-no-files-found: error
+          retention-days: 7
+
+  # Only this job may write, and it runs no code from packages.
+  save:
+    name: Save the results
+    needs: sit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: exam
+      - name: Commit and push
+        env:
+          AGENT: ${{ inputs.agent }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results web/public/data
+          git commit --message "Add an exam of the $AGENT agent"
+          git push

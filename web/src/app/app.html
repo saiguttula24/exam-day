@@ -1,0 +1,47 @@
+<div class="page">
+  @switch (store.status()) {
+    @case ('loading') {
+      <header class="plain">
+        <h1>ExamDay</h1>
+        <p role="status">Reading the answers.</p>
+      </header>
+    }
+    @case ('failed') {
+      <header class="plain">
+        <h1>ExamDay</h1>
+        <p>
+          AI agents sit a fixed exam. Every question, every answer and every mark is public, the
+          wrong ones too.
+        </p>
+      </header>
+      <div class="failed" role="alert">
+        <p>The answers could not be loaded. Check your connection and load them again.</p>
+        <p><button type="button" (click)="store.load()">Load the answers again</button></p>
+        <p>
+          If that does not help, the questions, the answers and the marks are also in the code:
+          <a [href]="code">github.com/saiguttula24/exam-day</a>.
+        </p>
+      </div>
+    }
+    @case ('ready') {
+      @if (place(); as place) {
+        <app-head [chosen]="place.exam" />
+        <main>
+          <app-sheet
+            [exam]="place.exam"
+            [files]="store.filesOf(place.exam)"
+            [open]="open()"
+            [wide]="wide()"
+          />
+          <app-numbers />
+          <app-about />
+        </main>
+      } @else {
+        <header class="plain">
+          <h1>ExamDay</h1>
+          <p>No exam has been recorded yet. The first results will appear here.</p>
+        </header>
+      }
+    }
+  }
+</div>

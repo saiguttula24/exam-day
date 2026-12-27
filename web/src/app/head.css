@@ -1,0 +1,192 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 40px;
+  align-items: stretch;
+  padding: 26px 0 22px;
+  color: var(--form);
+}
+
+h1 {
+  font-size: clamp(46px, 6.6vw, 100px);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+.lead {
+  max-width: 27em;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.fields {
+  display: flex;
+  gap: 0;
+  margin-top: 16px;
+  border: 1px solid var(--form);
+  width: fit-content;
+}
+
+.fields div {
+  padding: 4px 12px 5px;
+}
+
+.fields div + div {
+  border-left: 1px solid var(--form);
+}
+
+dt,
+.label {
+  display: block;
+  font-size: 13px;
+  font-stretch: var(--narrow);
+  line-height: 1.3;
+}
+
+dd {
+  color: var(--pen);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.candidate {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--form);
+  text-decoration: none;
+}
+
+.candidate[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--form);
+  background: var(--tint);
+}
+
+.candidate:hover:not([aria-current]) {
+  background: var(--tint);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  color: var(--pen);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.second {
+  margin-top: 12px;
+}
+
+.score {
+  color: var(--pen);
+  font-size: 40px;
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 1;
+}
+
+.which {
+  max-width: 20em;
+  margin-top: 4px;
+  color: var(--pen);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 15px;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+}
+
+.box {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--form);
+  background: var(--paper);
+}
+
+.candidate[aria-current] .box {
+  background:
+    linear-gradient(var(--pen), var(--pen)) center / 11px 11px no-repeat,
+    var(--paper);
+}
+
+@media (max-width: 1279px) {
+  .head {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 28px;
+  }
+  .which {
+    font-size: 14px;
+    font-stretch: 90%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 599px) {
+  .head {
+    padding: 14px 0 12px;
+    gap: 12px;
+  }
+  .lead {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .fields {
+    display: none;
+  }
+  .candidates {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .candidate {
+    gap: 6px;
+    padding: 8px 6px 8px 8px;
+  }
+  .name {
+    font-size: 17px;
+    font-stretch: 88%;
+  }
+  .second {
+    margin-top: 8px;
+  }
+  .score {
+    font-size: 30px;
+  }
+  .which {
+    font-size: 14px;
+    font-stretch: 88%;
+  }
+  .choice {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
