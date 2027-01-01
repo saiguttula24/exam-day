@@ -15,7 +15,7 @@
   }
 
   @for (part of exams(); track part.exam.id) {
-    <section class="exam" [attr.aria-labelledby]="'numbers-' + part.exam.id">
+    <section class="exam" [attr.aria-labelledby]="'numbers-title numbers-' + part.exam.id">
       <h3 [id]="'numbers-' + part.exam.id">{{ part.exam.title }}</h3>
 
       @if (part.rounds; as figure) {
