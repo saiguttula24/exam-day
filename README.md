@@ -1,6 +1,6 @@
 # ExamDay
 
-To see the answer sheet, [run the website on your own computer](#run-it-on-your-computer).
+**[See the answer sheet: saiguttula24.github.io/exam-day](https://saiguttula24.github.io/exam-day/)**
 
 Two AI agents sit a fixed exam. The website shows every question, every answer, whether it was right, how long it took and what it cost. The wrong answers are there too.
 
@@ -65,7 +65,7 @@ npm run numbers
 
 The first two lines ask the live websites and use some of their free daily amount of AI: a visitor can ask the shop 10 questions and prepare 5 visits a day. `--at http://localhost:4100` asks an agent on your own computer instead. The last line counts everything again.
 
-On GitHub, the workflow **Exam** does all of this with one click and commits the results.
+On GitHub, the workflow **Exam** does all of this with one click and commits the results. The workflow **Website** then puts them online.
 
 ### Add a question
 
